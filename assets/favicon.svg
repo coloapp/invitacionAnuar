@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0f2347" />
+      <stop offset="100%" stop-color="#060913" />
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#f5c451" />
+    </linearGradient>
+    <linearGradient id="gold" x1="36" y1="20" x2="94" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f5c451" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <circle cx="64" cy="64" r="48" stroke="url(#ring)" stroke-width="5" stroke-dasharray="220 22 44 18" />
+  <circle cx="64" cy="64" r="38" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+  <path d="M68 20L32 104H48L57 82H79L85 96L96 89L68 20ZM61 68L68 48L75 68H61Z" fill="url(#gold)" />
+  <path d="M38 75H88L79 84H34L38 75Z" fill="#38bdf8" />
+</svg>

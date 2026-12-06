@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Studio • Hot-Reload | Invitación Doydo</title>
+  <style>
+    :root {
+      --bg: #050812;
+      --panel: #0c1326;
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #f5c451;
+      --green: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--green);
+    }
+
+    .live-pill.offline {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tool-btn {
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .tool-btn.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    .tool-btn.primary {
+      border-color: rgba(245, 196, 81, 0.5);
+      background: rgba(245, 196, 81, 0.14);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 0;
+    }
+
+    .sidebar {
+      background: #080d1c;
+      border-right: 1px solid var(--border);
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    .save-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .status-note {
+      font-size: 0.78rem;
+      color: var(--green);
+      min-height: 1.1em;
+    }
+
+    .event-log {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .event-log h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.3rem;
+      max-height: 140px;
+      overflow-y: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stage {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 60%);
+      overflow: auto;
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .device-frame {
+      width: 100%;
+      height: calc(100vh - 135px);
+      min-height: 540px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #060913;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+
+    .device-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .device-frame {
+        height: 75vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>⚡ Preview Studio • Invitación Doydo</span>
+      <span id="live-pill" class="live-pill">● Hot-Reload activo</span>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="tool-btn active" data-width="100%">🖥️ Escritorio</button>
+      <button type="button" class="tool-btn" data-width="768px">📲 Tablet</button>
+      <button type="button" class="tool-btn" data-width="390px">📱 Móvil 390</button>
+      <button type="button" class="tool-btn" data-width="360px">📱 Compacto 360</button>
+      <button type="button" class="tool-btn" id="btn-reload-frame">↻ Recargar</button>
+      <a class="tool-btn primary" href="/" target="_blank" rel="noopener noreferrer">Abrir sitio ↗</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <h2>Editor rápido (js/config.js)</h2>
+
+      <div class="field">
+        <label for="cfg-protagonista">Protagonista</label>
+        <input id="cfg-protagonista" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-titulo">Título principal</label>
+        <input id="cfg-titulo" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-subtitulo">Subtítulo</label>
+        <textarea id="cfg-subtitulo" rows="2"></textarea>
+      </div>
+      <div class="field">
+        <label for="cfg-fechaTexto">Texto de fecha</label>
+        <input id="cfg-fechaTexto" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-horaTexto">Hora</label>
+        <input id="cfg-horaTexto" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-lugarNombre">Nombre del lugar</label>
+        <input id="cfg-lugarNombre" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-direccion">Dirección</label>
+        <input id="cfg-direccion" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-mapsUrl">URL de Google Maps</label>
+        <input id="cfg-mapsUrl" type="url" placeholder="https://maps.google.com/..." />
+      </div>
+      <div class="field">
+        <label for="cfg-vestimenta">Código de vestimenta</label>
+        <input id="cfg-vestimenta" type="text" />
+      </div>
+      <div class="field">
+        <label for="cfg-whatsappNumero">WhatsApp RSVP (con código de país)</label>
+        <input id="cfg-whatsappNumero" type="text" placeholder="5215512345678" />
+      </div>
+      <div class="field">
+        <label for="cfg-mensajeExtra">Mensaje extra</label>
+        <textarea id="cfg-mensajeExtra" rows="2"></textarea>
+      </div>
+
+      <div class="save-row">
+        <button type="button" class="tool-btn primary" id="btn-save-config">Guardar y Hot-Reload</button>
+        <span class="status-note" id="save-status"></span>
+      </div>
+
+      <div class="event-log">
+        <h3>Actividad Hot-Reload</h3>
+        <ul class="log-list" id="log-list">
+          <li>Esperando cambios en archivos...</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-meta">
+        <span>Vista previa conectada a <code>/</code></span>
+        <span id="lan-url"></span>
+      </div>
+      <div class="device-frame" id="device-frame">
+        <iframe id="preview-frame" src="/" title="Previsualización de Invitación Avengers"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const FIELDS = [
+      "protagonista",
+      "titulo",
+      "subtitulo",
+      "fechaTexto",
+      "horaTexto",
+      "lugarNombre",
+      "direccion",
+      "mapsUrl",
+      "vestimenta",
+      "whatsappNumero",
+      "mensajeExtra"
+    ];
+
+    const frame = document.getElementById("preview-frame");
+    const deviceFrame = document.getElementById("device-frame");
+    const livePill = document.getElementById("live-pill");
+    const logList = document.getElementById("log-list");
+    const saveStatus = document.getElementById("save-status");
+
+    function pushLog(message) {
+      if (logList.firstElementChild?.textContent === "Esperando cambios en archivos...") {
+        logList.innerHTML = "";
+      }
+      const li = document.createElement("li");
+      li.textContent = message;
+      logList.prepend(li);
+      while (logList.children.length > 12) {
+        logList.lastElementChild.remove();
+      }
+    }
+
+    async function loadInfoAndConfig() {
+      const [infoRes, cfgRes] = await Promise.all([
+        fetch("/__api/info"),
+        fetch("/__api/config")
+      ]);
+      const info = await infoRes.json();
+      const cfg = await cfgRes.json();
+
+      if (info.lanUrl) {
+        document.getElementById("lan-url").textContent = `• Móvil en misma red: ${info.lanUrl}`;
+      }
+      FIELDS.forEach((key) => {
+        const input = document.getElementById("cfg-" + key);
+        if (input) input.value = cfg[key] || "";
+      });
+    }
+
+    async function saveConfig() {
+      const payload = {};
+      FIELDS.forEach((key) => {
+        const input = document.getElementById("cfg-" + key);
+        if (input) payload[key] = input.value;
+      });
+      const res = await fetch("/__api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        saveStatus.textContent = "Guardado ✓";
+        setTimeout(() => { saveStatus.textContent = ""; }, 2000);
+      } else {
+        saveStatus.textContent = "Error al guardar";
+      }
+    }
+
+    document.querySelectorAll("[data-width]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-width]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        deviceFrame.style.width = btn.getAttribute("data-width");
+      });
+    });
+
+    document.getElementById("btn-reload-frame").addEventListener("click", () => {
+      frame.contentWindow?.location.reload();
+    });
+
+    document.getElementById("btn-save-config").addEventListener("click", saveConfig);
+
+    function connectEvents() {
+      const es = new EventSource("/__hotreload/events");
+      es.onopen = () => {
+        livePill.classList.remove("offline");
+        livePill.textContent = "● Hot-Reload activo";
+      };
+      es.addEventListener("change", (ev) => {
+        try {
+          const data = JSON.parse(ev.data);
+          const label = data.type === "css" ? "🎨 CSS" : "⚡ Reload";
+          pushLog(`[${data.timestamp}] ${label}: ${data.file}`);
+          if (data.file === "js/config.js") {
+            loadInfoAndConfig();
+          }
+        } catch {
+          pushLog("Cambio detectado");
+        }
+      });
+      es.onerror = () => {
+        livePill.classList.add("offline");
+        livePill.textContent = "○ Reconectando...";
+        es.close();
+        setTimeout(connectEvents, 1200);
+      };
+    }
+
+    loadInfoAndConfig();
+    connectEvents();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencias (no requeridas, por si se instalan luego)
+node_modules/
+
+# Temporales locales
+.tmp/
+*.local

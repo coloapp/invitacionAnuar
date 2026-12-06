@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060913" />
+  <title>Invitación Avengers • 10 de Diciembre | Doydo</title>
+  <meta name="description" content="Misión especial este jueves 10 de diciembre de 2026. Confirma tu asistencia y activa tu pase S.H.I.E.L.D." />
+  <meta property="og:title" content="¡Vengadores, reúnanse! • Invitación 10 de Diciembre" />
+  <meta property="og:description" content="Estás convocado a la misión de Doydo el 10 de diciembre. Confirma tu lugar y elige tu héroe." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="cosmic-bg" aria-hidden="true"></canvas>
+  <div class="hud-grid-overlay" aria-hidden="true"></div>
+
+  <header class="hud-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-lockup" aria-label="Inicio invitación">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">EXPEDIENTE <strong data-bind="protagonista">DOYDO</strong></span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Navegación principal">
+        <a href="#detalles">Misión</a>
+        <a href="#itinerario">Itinerario</a>
+        <a href="#rsvp" class="nav-cta">Confirmar</a>
+      </nav>
+
+      <button type="button" id="sound-toggle" class="icon-btn" aria-pressed="false" title="Activar o silenciar efectos HUD">
+        <span class="sound-icon" aria-hidden="true">🔇</span>
+        <span class="sound-label">Audio HUD</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="mission-pill">
+            <span class="pulse-indicator" aria-hidden="true"></span>
+            <span data-bind="badgeTop">INICIATIVA VENGADORES • ACCESO NIVEL 7</span>
+          </div>
+
+          <h1 class="hero-title" data-bind="titulo">¡Vengadores, reúnanse!</h1>
+
+          <p class="hero-subtitle" data-bind="subtitulo">
+            Estás convocado a la misión especial de Doydo este 10 de diciembre. Tu presencia es indispensable para completar el escuadrón.
+          </p>
+
+          <div class="hero-date-banner">
+            <div class="date-chip">
+              <span class="chip-label">FECHA DE DESPLIEGUE</span>
+              <strong data-bind="fechaTexto">Jueves 10 de Diciembre, 2026</strong>
+            </div>
+            <div class="date-chip">
+              <span class="chip-label">HORA CLAVE</span>
+              <strong data-bind="horaTexto">6:00 PM (Por confirmar)</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#rsvp" class="btn btn-primary" id="hero-cta-btn">
+              <span>Activar mi pase</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#detalles" class="btn btn-ghost">Ver briefing completo</a>
+          </div>
+        </div>
+
+        <!-- REACTOR EMBLEM + COUNTDOWN -->
+        <div class="hero-visual">
+          <button type="button" class="reactor-stage" id="reactor-trigger" aria-label="Activar pulso del reactor Arc">
+            <svg class="reactor-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+                  <stop offset="55%" stop-color="#6366f1" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="metalRing" x1="40" y1="40" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#818cf8" />
+                  <stop offset="100%" stop-color="#f5c451" />
+                </linearGradient>
+                <linearGradient id="heroA" x1="100" y1="68" x2="225" y2="245" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="50%" stop-color="#f5c451" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="160" cy="160" r="150" fill="url(#coreGlow)" />
+              <g class="ring-spin-slow">
+                <circle cx="160" cy="160" r="136" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="10 8" />
+                <circle cx="160" cy="160" r="122" stroke="url(#metalRing)" stroke-width="4" stroke-dasharray="90 14 40 14 110 14" />
+              </g>
+              <g class="ring-spin-reverse">
+                <circle cx="160" cy="160" r="102" stroke="#f5c451" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="28 16 8 16" />
+                <circle cx="160" cy="160" r="88" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="6" stroke-dasharray="16 24" />
+              </g>
+              <circle cx="160" cy="160" r="76" fill="#091124" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+
+              <!-- Stylized Avengers-inspired "A" Crest -->
+              <path d="M168 82L102 228H129L145 190H184L194 214L214 201L168 82ZM152 167L166 130L178 167H152Z" fill="url(#heroA)" />
+              <path d="M107 177H198L183 193H99L107 177Z" fill="#38bdf8" />
+              <path d="M188 184L214 198L193 212L188 184Z" fill="#e11d48" />
+            </svg>
+            <span class="reactor-hint">Toca el núcleo Arc</span>
+          </button>
+
+          <div class="countdown-panel" aria-live="polite">
+            <div class="countdown-header">
+              <span>CUENTA REGRESIVA • 10 DE DICIEMBRE</span>
+              <span class="countdown-status" id="countdown-status">ACTIVA</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="time-box">
+                <span class="time-value" id="cd-days">00</span>
+                <span class="time-unit">Días</span>
+              </div>
+              <div class="time-box">
+                <span class="time-value" id="cd-hours">00</span>
+                <span class="time-unit">Horas</span>
+              </div>
+              <div class="time-box">
+                <span class="time-value" id="cd-minutes">00</span>
+                <span class="time-unit">Min</span>
+              </div>
+              <div class="time-box">
+                <span class="time-value" id="cd-seconds">00</span>
+                <span class="time-unit">Seg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="detalles" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ARCHIVO CLASIFICADO // S.H.I.E.L.D.</span>
+          <h2>Coordenadas de la Misión</h2>
+          <p>Todo lo que necesitas saber antes de abordar el Quinjet.</p>
+        </div>
+
+        <div class="details-grid">
+          <article class="hud-card">
+            <div class="card-icon" aria-hidden="true">📅</div>
+            <span class="card-kicker">FECHA OFICIAL</span>
+            <h3 data-bind="fechaTexto">Jueves 10 de Diciembre, 2026</h3>
+            <p class="card-note">Guarda el día en tu agenda para no perderte la reunión.</p>
+            <div class="card-actions">
+              <button type="button" id="btn-download-ics" class="btn-mini">Descargar .ICS</button>
+              <a id="btn-google-cal" class="btn-mini btn-mini-outline" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            </div>
+          </article>
+
+          <article class="hud-card">
+            <div class="card-icon" aria-hidden="true">⏱️</div>
+            <span class="card-kicker">HORARIO DE ARRIBO</span>
+            <h3 data-bind="horaTexto">6:00 PM (Por confirmar)</h3>
+            <p class="card-note">Te recomendamos llegar puntual para el registro de reclutas.</p>
+          </article>
+
+          <article class="hud-card">
+            <div class="card-icon" aria-hidden="true">📍</div>
+            <span class="card-kicker">CUARTEL GENERAL</span>
+            <h3 data-bind="lugarNombre">Torre Avengers / Sede por confirmar</h3>
+            <p class="card-note" data-bind="direccion">Dirección por definir</p>
+            <div class="card-actions">
+              <a id="btn-maps" class="btn-mini" href="#rsvp">Ver ubicación</a>
+            </div>
+          </article>
+
+          <article class="hud-card">
+            <div class="card-icon" aria-hidden="true">🛡️</div>
+            <span class="card-kicker">CÓDIGO DE VESTIMENTA</span>
+            <h3 data-bind="vestimenta">Temática Avengers o outfit casual heroico</h3>
+            <p class="card-note">Playera de tu héroe, colores metálicos, escudo o tu mejor estilo.</p>
+          </article>
+        </div>
+
+        <div class="briefing-callout">
+          <div class="callout-badge">MENSAJE DEL COMANDO</div>
+          <p data-bind="mensajeExtra">
+            Prepara tu mejor energía heroica: habrá dinámicas, música, botana y el momento especial de la misión.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section id="itinerario" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">PROTOCOLO DE OPERACIÓN</span>
+          <h2>Fases del 10 de Diciembre</h2>
+          <p>Así se desarrollará la jornada del equipo.</p>
+        </div>
+
+        <ol class="timeline" id="timeline-list">
+          <!-- Hidratado dinámicamente desde js/config.js -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- RSVP & HERO PASS -->
+    <section id="rsvp" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CONFIRMACIÓN DE ASISTENCIA</span>
+          <h2>Elige tu Vengador y Genera tu Pase</h2>
+          <p>Selecciona tu emblema del escuadrón, ingresa tu nombre y confirma tu asistencia.</p>
+        </div>
+
+        <div class="rsvp-layout">
+          <form id="rsvp-form" class="hud-card rsvp-form" novalidate>
+            <div class="form-group">
+              <label>1. Elige tu identidad en el equipo</label>
+              <div class="hero-roster" id="hero-roster" role="radiogroup" aria-label="Selector de héroe">
+                <!-- Generado por JS -->
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guest-name">2. Tu nombre o alias</label>
+                <input type="text" id="guest-name" name="guestName" placeholder="Ej. Tony / Sofía" maxlength="40" required />
+              </div>
+
+              <div class="form-group">
+                <label for="guest-count">3. Personas que asisten</label>
+                <select id="guest-count" name="guestCount">
+                  <option value="1">1 persona (Solo yo)</option>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5+">5+ personas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-note">4. Mensaje para <span data-bind="protagonista">Doydo</span> (opcional)</label>
+              <textarea id="guest-note" name="guestNote" rows="2" maxlength="140" placeholder="¡Ahí estaremos sin falta!"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Confirmar por WhatsApp</span>
+              </button>
+              <button type="button" id="btn-copy-rsvp" class="btn btn-ghost">Copiar mensaje</button>
+              <button type="button" id="btn-download-pass" class="btn btn-ghost">Guardar pase PNG</button>
+            </div>
+
+            <p class="form-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- LIVE S.H.I.E.L.D. DIGITAL PASS -->
+          <div class="pass-wrapper">
+            <article class="shield-pass" id="shield-pass" data-hero="iron">
+              <div class="pass-foil" aria-hidden="true"></div>
+              <div class="pass-top">
+                <span class="pass-org">S.H.I.E.L.D. // AVENGERS PASS</span>
+                <span class="pass-clearance" id="pass-code">AVG-1210-001</span>
+              </div>
+
+              <div class="pass-body">
+                <div class="pass-avatar" id="pass-avatar" aria-hidden="true"></div>
+                <div class="pass-info">
+                  <span class="pass-role" id="pass-hero-name">IRON TECH</span>
+                  <h3 class="pass-guest" id="pass-guest-name">AGENTE INVITADO</h3>
+                  <p class="pass-meta">
+                    <span id="pass-guests-count">1 lugar reservado</span> • <span>10 DIC 2026</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="pass-divider"></div>
+
+              <div class="pass-footer">
+                <div>
+                  <span class="pass-label">MISIÓN</span>
+                  <strong data-bind="protagonista">Doydo</strong>
+                </div>
+                <div>
+                  <span class="pass-label">HORA</span>
+                  <strong data-bind="horaTexto">6:00 PM</strong>
+                </div>
+                <div>
+                  <span class="pass-label">ESTADO</span>
+                  <strong class="status-ready" id="pass-status">LISTO PARA DESPEGAR</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="container footer-inner">
+      <p>Iniciativa 10 de Diciembre • Invitación oficial para <strong data-bind="protagonista">Doydo</strong></p>
+      <p class="footer-sub">Preparado para GitHub Pages • Temática Avengers</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
