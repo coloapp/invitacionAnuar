@@ -1016,17 +1016,60 @@
     });
   }
 
-  const { startUnlocked } = resolveInitialRecruit();
-  hydrateConfig();
-  renderItinerary();
-  renderHeroSelectors();
-  syncAllCards();
-  startCountdown();
-  const cosmic = initCosmicEngine();
-  bindTiltEffects();
-  wireEvents(cosmic);
+  function isMissionExpired() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("simular_expirado") === "1") return true;
+    const expireMs = Date.parse(cfg.expiraISO || "2026-12-10T21:00:00-06:00");
+    return !Number.isNaN(expireMs) && Date.now() >= expireMs;
+  }
 
-  if (startUnlocked) {
-    openBriefingImmediate();
+  function enforceSecurityExpiration() {
+    if (!isMissionExpired()) return false;
+
+    delete cfg.lugarNombre;
+    delete cfg.direccion;
+    delete cfg.mapsUrl;
+    delete cfg.whatsappNumero;
+    delete cfg.itinerario;
+    delete cfg.reclutas;
+
+    const gate = document.getElementById("mission-gate");
+    const briefing = document.getElementById("mission-briefing");
+    const sealed = document.getElementById("sealed-screen");
+
+    if (gate) {
+      gate.hidden = true;
+      gate.innerHTML = "";
+    }
+    if (briefing) {
+      briefing.hidden = true;
+      briefing.innerHTML = "";
+    }
+    if (sealed) {
+      sealed.hidden = false;
+    }
+
+    document.body.classList.remove("is-locked");
+    document.title = "Archivo Sellado • Operación Finalizada";
+    return true;
+  }
+
+  const cosmic = initCosmicEngine();
+
+  if (!enforceSecurityExpiration()) {
+    const { startUnlocked } = resolveInitialRecruit();
+    hydrateConfig();
+    renderItinerary();
+    renderHeroSelectors();
+    syncAllCards();
+    startCountdown();
+    bindTiltEffects();
+    wireEvents(cosmic);
+
+    if (startUnlocked) {
+      openBriefingImmediate();
+    }
+
+    window.setInterval(enforceSecurityExpiration, 10000);
   }
 })();

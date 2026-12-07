@@ -96,7 +96,7 @@
             </div>
             <div>
               <span class="pass-label">HORA</span>
-              <strong data-bind="horaTexto">Por confirmar</strong>
+              <strong data-bind="horaTexto">2:00 PM</strong>
             </div>
             <div>
               <span class="pass-label">ESTADO</span>
@@ -193,7 +193,7 @@
               </div>
               <div class="date-chip tilt-3d" data-tilt>
                 <span class="chip-label">HORA CLAVE</span>
-                <strong data-bind="horaTexto">6:00 PM (Por confirmar)</strong>
+                <strong data-bind="horaTexto">2:00 PM (¡Puntualidad total!)</strong>
               </div>
             </div>
 
@@ -298,17 +298,18 @@
             <article class="hud-card tilt-3d reveal-3d" data-tilt>
               <div class="card-icon" aria-hidden="true">⏱️</div>
               <span class="card-kicker">HORA DE LLEGADA</span>
-              <h3 data-bind="horaTexto">Por confirmar (¡Puntualidad total!)</h3>
+              <h3 data-bind="horaTexto">2:00 PM (¡Puntualidad total!)</h3>
               <p class="card-note">⚠️ Llega estrictamente puntual antes de que llegue Ricardo Anuar.</p>
             </article>
 
             <article class="hud-card tilt-3d reveal-3d" data-tilt>
               <div class="card-icon" aria-hidden="true">📍</div>
               <span class="card-kicker">CUARTEL GENERAL</span>
-              <h3 data-bind="lugarNombre">Torre Avengers / Lugar privado</h3>
-              <p class="card-note" data-bind="direccion">Ubicación por confirmar</p>
+              <h3 data-bind="lugarNombre">Prolongación Paseo 109, El Cerrito</h3>
+              <p class="card-note" data-bind="direccion">Prolongación Paseo 109, El Cerrito, Colotlán, Jalisco</p>
+              <span class="security-expiry-tag">🔒 Se oculta automáticamente el 10 dic, 9:00 PM</span>
               <div class="card-actions">
-                <a id="btn-maps" class="btn-mini" href="#rsvp">Ver ubicación</a>
+                <a id="btn-maps" class="btn-mini" href="#rsvp">Abrir en Google Maps</a>
               </div>
             </article>
 
@@ -425,7 +426,7 @@
                   </div>
                   <div>
                     <span class="pass-label">HORA</span>
-                    <strong data-bind="horaTexto">6:00 PM</strong>
+                    <strong data-bind="horaTexto">2:00 PM</strong>
                   </div>
                   <div>
                     <span class="pass-label">ESTADO</span>
@@ -446,6 +447,25 @@
       </div>
     </footer>
   </div>
+
+  <!-- =========================================================
+       PANTALLA DE SEGURIDAD (ACTIVA DESPUÉS DEL 10 DIC A LAS 9 PM)
+       ========================================================= -->
+  <section id="sealed-screen" class="sealed-screen" hidden aria-label="Archivo sellado por seguridad">
+    <div class="sealed-card">
+      <div class="sealed-icon" aria-hidden="true">🔒</div>
+      <span class="breach-tag">// PROTOCOLO DE AUTODESTRUCCIÓN COMPLETADO //</span>
+      <h1>Archivo Sellado por Seguridad</h1>
+      <p>
+        La misión del <strong>10 de diciembre</strong> concluyó a las <strong>9:00 PM</strong>.
+        La dirección, mapa y coordenadas de ubicación fueron eliminados automáticamente de esta invitación.
+      </p>
+      <div class="sealed-meta">
+        <span>ESTADO: <strong>UBICACIÓN ELIMINADA</strong></span>
+        <span>ACCESO: <strong>CERRADO</strong></span>
+      </div>
+    </div>
+  </section>
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>

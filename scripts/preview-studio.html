@@ -324,6 +324,7 @@
       <button type="button" class="tool-btn" data-width="360px">📱 Compacto 360</button>
       <button type="button" class="tool-btn" id="btn-mode-entry">🎬 Entrada 3D</button>
       <button type="button" class="tool-btn" id="btn-mode-unlocked">📖 Ver info</button>
+      <button type="button" class="tool-btn" id="btn-mode-expired">🔒 Simular 9 PM</button>
       <button type="button" class="tool-btn" id="btn-reload-frame">↻ Recargar</button>
       <a class="tool-btn primary" id="link-open-site" href="/" target="_blank" rel="noopener noreferrer">Abrir sitio ↗</a>
     </div>
@@ -625,6 +626,10 @@
     document.getElementById("btn-mode-unlocked").addEventListener("click", () => {
       const firstId = currentConfig.reclutas?.[0]?.id;
       setPreviewRoute(firstId ? `/?agente=${encodeURIComponent(firstId)}&unlocked=1` : "/?unlocked=1");
+    });
+
+    document.getElementById("btn-mode-expired").addEventListener("click", () => {
+      setPreviewRoute("/?simular_expirado=1");
     });
 
     document.getElementById("btn-reload-frame").addEventListener("click", () => {
