@@ -420,7 +420,7 @@
           const data = JSON.parse(ev.data);
           const label = data.type === "css" ? "🎨 CSS" : "⚡ Reload";
           pushLog(`[${data.timestamp}] ${label}: ${data.file}`);
-          if (data.file === "js/config.js") {
+          if (data.file && data.file.endsWith("config.js")) {
             loadInfoAndConfig();
           }
         } catch {

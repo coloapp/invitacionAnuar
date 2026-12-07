@@ -348,6 +348,26 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
+function onListening() {
+  const addr = server.address();
+  const activePort = typeof addr === "object" && addr ? addr.port : DEFAULT_PORT;
+  const lanIp = getLanIp();
+
+  console.log("");
+  console.log("  ⚡ Invitación Doydo — Servidor Hot-Reload activo");
+  console.log(`  • Sitio en vivo:    http://localhost:${activePort}/`);
+  console.log(`  • Preview Studio:   http://localhost:${activePort}/preview`);
+  if (lanIp) {
+    console.log(`  • Red local (móvil): http://${lanIp}:${activePort}/`);
+  }
+  console.log("  • Observando cambios en HTML, CSS y JS automáticamente...");
+  console.log("");
+
+  if (SHOULD_OPEN) {
+    openBrowserUrl(`http://localhost:${activePort}/preview`);
+  }
+}
+
 function listenWithFallback(port) {
   server.once("error", (err) => {
     if (err.code === "EADDRINUSE" && port !== 0) {
@@ -359,26 +379,9 @@ function listenWithFallback(port) {
     }
   });
 
-  server.listen(port, "0.0.0.0", () => {
-    const addr = server.address();
-    const activePort = typeof addr === "object" && addr ? addr.port : port;
-    const lanIp = getLanIp();
-
-    console.log("");
-    console.log("  ⚡ Invitación Doydo — Servidor Hot-Reload activo");
-    console.log(`  • Sitio en vivo:    http://localhost:${activePort}/`);
-    console.log(`  • Preview Studio:   http://localhost:${activePort}/preview`);
-    if (lanIp) {
-      console.log(`  • Red local (móvil): http://${lanIp}:${activePort}/`);
-    }
-    console.log("  • Observando cambios en HTML, CSS y JS automáticamente...");
-    console.log("");
-
-    if (SHOULD_OPEN) {
-      openBrowserUrl(`http://localhost:${activePort}/preview`);
-    }
-  });
+  server.listen(port, "0.0.0.0");
 }
 
+server.once("listening", onListening);
 startWatcher();
 listenWithFallback(DEFAULT_PORT);
