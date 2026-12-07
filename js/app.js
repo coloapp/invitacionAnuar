@@ -5,6 +5,7 @@
     {
       id: "iron",
       label: "Iron Tech",
+      shortLabel: "Iron",
       accent: "#ef4444",
       secondary: "#f5c451",
       svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f5c451" stroke-width="2"/><polygon points="16,8 23,21 9,21" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.22)"/><circle cx="16" cy="16" r="3" fill="#38bdf8"/></svg>`
@@ -12,6 +13,7 @@
     {
       id: "cap",
       label: "Capitán Escudo",
+      shortLabel: "Cap",
       accent: "#3b82f6",
       secondary: "#ef4444",
       svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#ef4444" stroke-width="3"/><circle cx="16" cy="16" r="7.5" stroke="#e2e8f0" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="#3b82f6"/><path d="M16 12.5L17 15h2.6l-2.1 1.5.8 2.5-2.3-1.6-2.3 1.6.8-2.5-2.1-1.5H15z" fill="#fff"/></svg>`
@@ -19,6 +21,7 @@
     {
       id: "thor",
       label: "Dios del Trueno",
+      shortLabel: "Thor",
       accent: "#38bdf8",
       secondary: "#a855f7",
       svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="8" width="18" height="10" rx="2.5" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.18)"/><path d="M16 18v9" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/><path d="M12 13h8" stroke="#bae6fd" stroke-width="1.6"/></svg>`
@@ -26,6 +29,7 @@
     {
       id: "hulk",
       label: "Fuerza Gamma",
+      shortLabel: "Hulk",
       accent: "#22c55e",
       secondary: "#86efac",
       svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 13c0-3 2.5-5 7-5s7 2 7 5v5c0 3.5-3 6-7 6s-7-2.5-7-6v-5z" stroke="#22c55e" stroke-width="2.2" fill="rgba(34,197,94,0.18)"/><path d="M13 13v3M16 12v4M19 13v3" stroke="#86efac" stroke-width="1.8" stroke-linecap="round"/></svg>`
@@ -33,6 +37,7 @@
     {
       id: "widow",
       label: "Agente Sigilo",
+      shortLabel: "Widow",
       accent: "#f43f5e",
       secondary: "#fb7185",
       svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f43f5e" stroke-width="2"/><path d="M11 9h10l-4 7 4 7H11l4-7-4-7z" fill="rgba(244,63,94,0.32)" stroke="#fb7185" stroke-width="1.6"/></svg>`
@@ -40,6 +45,7 @@
     {
       id: "hawkeye",
       label: "Arquero Táctico",
+      shortLabel: "Hawk",
       accent: "#a855f7",
       secondary: "#c084fc",
       svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 22C10 12 14 8 22 9" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22L23 8M18 8h5v5" stroke="#f5c451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
@@ -47,28 +53,366 @@
   ];
 
   const cfg = window.INVITATION_CONFIG || {};
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   let selectedHero = HERO_ROSTER[0];
-  let soundEnabled = false;
+  let agentName = "";
+  let agentRank = "ESCUADRÓN ÉLITE";
+  let agentCode = "";
+  let agentMessage = "";
+  let isTransitioning = false;
+  let soundEnabled = true;
   let audioCtx = null;
 
-  function playHudTone(freq = 560, duration = 0.08) {
-    if (!soundEnabled) return;
+  /* =========================================================
+     MOTOR DE AUDIO CINEMATOGRÁFICO (ESTILO MARVEL + TÁCTICO)
+     ========================================================= */
+  function getAudioContext() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
+    if (!Ctx) return null;
     if (!audioCtx) audioCtx = new Ctx();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + duration);
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
   }
 
+  function createSpaceBus(ctx) {
+    const master = ctx.createGain();
+    master.gain.value = 0.82;
+    master.connect(ctx.destination);
+
+    const delay = ctx.createDelay(0.5);
+    delay.delayTime.value = 0.16;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.34;
+    const wetFilter = ctx.createBiquadFilter();
+    wetFilter.type = "lowpass";
+    wetFilter.frequency.value = 2100;
+    const wetGain = ctx.createGain();
+    wetGain.gain.value = 0.28;
+
+    delay.connect(wetFilter);
+    wetFilter.connect(feedback);
+    feedback.connect(delay);
+    wetFilter.connect(wetGain);
+    wetGain.connect(master);
+
+    return { dry: master, wet: delay };
+  }
+
+  function playHudTone(freq = 640, duration = 0.08) {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.38, now + duration);
+
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration);
+  }
+
+  function playCinematicConfirmSound() {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const bus = createSpaceBus(ctx);
+
+    // 1. Lock-on táctico estilo Call of Duty (doble ping + clic mecánico)
+    [
+      { t: 0.0, f1: 1280, f2: 1680, dur: 0.075 },
+      { t: 0.095, f1: 1680, f2: 2240, dur: 0.09 }
+    ].forEach((ping) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(ping.f1, now + ping.t);
+      osc.frequency.exponentialRampToValueAtTime(ping.f2, now + ping.t + ping.dur);
+      g.gain.setValueAtTime(0.001, now + ping.t);
+      g.gain.linearRampToValueAtTime(0.14, now + ping.t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + ping.t + ping.dur);
+      osc.connect(g);
+      g.connect(bus.dry);
+      g.connect(bus.wet);
+      osc.start(now + ping.t);
+      osc.stop(now + ping.t + ping.dur + 0.02);
+    });
+
+    // 2. Impacto Sub-Bass + Barrido de Reactor Arc
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    subOsc.type = "sine";
+    subOsc.frequency.setValueAtTime(125, now + 0.16);
+    subOsc.frequency.exponentialRampToValueAtTime(34, now + 0.95);
+    subGain.gain.setValueAtTime(0.001, now + 0.16);
+    subGain.gain.linearRampToValueAtTime(0.38, now + 0.21);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+    subOsc.connect(subGain);
+    subGain.connect(bus.dry);
+    subOsc.start(now + 0.16);
+    subOsc.stop(now + 1.1);
+
+    const sweepOsc = ctx.createOscillator();
+    const sweepFilter = ctx.createBiquadFilter();
+    const sweepGain = ctx.createGain();
+    sweepOsc.type = "sawtooth";
+    sweepOsc.frequency.setValueAtTime(110, now + 0.18);
+    sweepOsc.frequency.exponentialRampToValueAtTime(520, now + 0.68);
+    sweepFilter.type = "lowpass";
+    sweepFilter.frequency.setValueAtTime(240, now + 0.18);
+    sweepFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.68);
+    sweepGain.gain.setValueAtTime(0.001, now + 0.18);
+    sweepGain.gain.linearRampToValueAtTime(0.12, now + 0.45);
+    sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+    sweepOsc.connect(sweepFilter);
+    sweepFilter.connect(sweepGain);
+    sweepGain.connect(bus.dry);
+    sweepGain.connect(bus.wet);
+    sweepOsc.start(now + 0.18);
+    sweepOsc.stop(now + 0.8);
+
+    // 3. Fanfarria épica estilo metales cinematográficos Marvel (anacrusa Sol3 -> acorde triunfal Do mayor)
+    const pickupOsc = ctx.createOscillator();
+    const pickupFilter = ctx.createBiquadFilter();
+    const pickupGain = ctx.createGain();
+    pickupOsc.type = "sawtooth";
+    pickupOsc.frequency.setValueAtTime(196.0, now + 0.48); // G3
+    pickupFilter.type = "lowpass";
+    pickupFilter.frequency.setValueAtTime(950, now + 0.48);
+    pickupGain.gain.setValueAtTime(0.001, now + 0.48);
+    pickupGain.gain.linearRampToValueAtTime(0.12, now + 0.56);
+    pickupGain.gain.exponentialRampToValueAtTime(0.01, now + 0.69);
+    pickupOsc.connect(pickupFilter);
+    pickupFilter.connect(pickupGain);
+    pickupGain.connect(bus.dry);
+    pickupGain.connect(bus.wet);
+    pickupOsc.start(now + 0.48);
+    pickupOsc.stop(now + 0.71);
+
+    const chordVoices = [
+      { freq: 130.81, gain: 0.16, detune: -5 }, // C3
+      { freq: 196.0, gain: 0.12, detune: 4 },   // G3
+      { freq: 261.63, gain: 0.13, detune: -3 }, // C4
+      { freq: 329.63, gain: 0.11, detune: 5 },  // E4
+      { freq: 392.0, gain: 0.11, detune: 0 },   // G4
+      { freq: 523.25, gain: 0.08, detune: 6 }   // C5
+    ];
+
+    const brassFilter = ctx.createBiquadFilter();
+    brassFilter.type = "lowpass";
+    brassFilter.Q.value = 1.6;
+    brassFilter.frequency.setValueAtTime(320, now + 0.68);
+    brassFilter.frequency.exponentialRampToValueAtTime(2700, now + 0.96);
+    brassFilter.frequency.exponentialRampToValueAtTime(1150, now + 2.35);
+    brassFilter.connect(bus.dry);
+    brassFilter.connect(bus.wet);
+
+    chordVoices.forEach((voice) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(voice.freq, now + 0.68);
+      osc.detune.value = voice.detune;
+
+      g.gain.setValueAtTime(0.001, now + 0.68);
+      g.gain.linearRampToValueAtTime(voice.gain, now + 0.84);
+      g.gain.setValueAtTime(voice.gain * 0.82, now + 1.45);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 2.45);
+
+      osc.connect(g);
+      g.connect(brassFilter);
+      osc.start(now + 0.68);
+      osc.stop(now + 2.5);
+    });
+
+    // 4. Destello cristalino final de confirmación
+    [1046.5, 1318.5, 1567.98].forEach((freq, idx) => {
+      const t = now + 1.05 + idx * 0.075;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.07, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.65);
+      osc.connect(g);
+      g.connect(bus.wet);
+      osc.connect(bus.dry);
+      osc.start(t);
+      osc.stop(t + 0.7);
+    });
+  }
+
+  /* =========================================================
+     RESOLUCIÓN DE RECLUTA POR URL (?agente=...)
+     ========================================================= */
+  function findHeroById(id) {
+    return HERO_ROSTER.find((h) => h.id === id) || HERO_ROSTER[0];
+  }
+
+  function resolveInitialRecruit() {
+    const params = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const rawAgent = (params.get("agente") || params.get("id") || hashParams.get("agente") || "").trim();
+    const rawName = (params.get("nombre") || params.get("n") || "").trim();
+    const rawHero = (params.get("heroe") || params.get("h") || "").trim().toLowerCase();
+    const rawRank = (params.get("rango") || "").trim();
+    const startUnlocked = params.get("unlocked") === "1";
+
+    const list = Array.isArray(cfg.reclutas) ? cfg.reclutas : [];
+    const matched = rawAgent
+      ? list.find(
+          (r) =>
+            (r.id && r.id.toLowerCase() === rawAgent.toLowerCase()) ||
+            (r.nombre && r.nombre.toLowerCase() === rawAgent.toLowerCase())
+        )
+      : null;
+
+    if (matched) {
+      agentName = matched.nombre || rawAgent;
+      selectedHero = findHeroById(rawHero || matched.heroe);
+      agentRank = rawRank || matched.rango || "ESCUADRÓN ÉLITE";
+      agentCode = matched.codigo || "";
+      agentMessage = matched.mensaje || "";
+    } else {
+      agentName = rawName || rawAgent || "";
+      selectedHero = findHeroById(rawHero || "iron");
+      agentRank = rawRank || "ESCUADRÓN ÉLITE";
+      agentCode = "";
+      agentMessage = "";
+    }
+
+    const entryInput = document.getElementById("entry-name-input");
+    const guestInput = document.getElementById("guest-name");
+    if (entryInput && agentName) entryInput.value = agentName;
+    if (guestInput && agentName) guestInput.value = agentName;
+
+    return { startUnlocked };
+  }
+
+  /* =========================================================
+     ACTUALIZACIÓN SINCRONIZADA DE TARJETA DE ENTRADA Y PASE
+     ========================================================= */
+  function computePassCode(nameVal) {
+    if (agentCode) return agentCode;
+    const seed = (nameVal || selectedHero.id)
+      .split("")
+      .reduce((acc, ch) => acc + ch.charCodeAt(0), 120);
+    return `AVG-1210-${String((seed % 900) + 100)}`;
+  }
+
+  function renderHeroSelectors() {
+    const entryPills = document.getElementById("entry-hero-pills");
+    if (entryPills) {
+      entryPills.innerHTML = "";
+      HERO_ROSTER.forEach((hero) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hero-pill-btn";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", hero.id === selectedHero.id ? "true" : "false");
+        btn.style.setProperty("--choice-color", hero.accent);
+        if (hero.id === selectedHero.id) btn.classList.add("is-selected");
+        btn.innerHTML = `${hero.svg}<span>${hero.shortLabel}</span>`;
+        btn.addEventListener("click", () => {
+          selectedHero = hero;
+          playHudTone(720, 0.06);
+          renderHeroSelectors();
+          syncAllCards();
+        });
+        entryPills.appendChild(btn);
+      });
+    }
+
+    const roster = document.getElementById("hero-roster");
+    if (roster) {
+      roster.innerHTML = "";
+      HERO_ROSTER.forEach((hero) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hero-choice";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", hero.id === selectedHero.id ? "true" : "false");
+        btn.style.setProperty("--choice-color", hero.accent);
+        if (hero.id === selectedHero.id) btn.classList.add("is-selected");
+        btn.innerHTML = `${hero.svg}<span>${hero.label}</span>`;
+        btn.addEventListener("click", () => {
+          selectedHero = hero;
+          playHudTone(680, 0.07);
+          renderHeroSelectors();
+          syncAllCards();
+        });
+        roster.appendChild(btn);
+      });
+    }
+  }
+
+  function syncAllCards() {
+    const cleanName = (agentName || "").trim();
+    const displayName = cleanName ? cleanName.toUpperCase() : "AGENTE INVITADO";
+    const code = computePassCode(cleanName);
+    const countVal = document.getElementById("guest-count")?.value || "1";
+
+    // Tarjeta de entrada 3D
+    const entryCard = document.getElementById("entry-card");
+    if (entryCard) {
+      entryCard.style.setProperty("--hero-accent", selectedHero.accent);
+      entryCard.style.setProperty("--hero-secondary", selectedHero.secondary);
+    }
+    const entryAvatar = document.getElementById("entry-avatar");
+    if (entryAvatar) entryAvatar.innerHTML = selectedHero.svg;
+    const entryRankEl = document.getElementById("entry-hero-rank");
+    if (entryRankEl) entryRankEl.textContent = `${selectedHero.label.toUpperCase()} • ${agentRank.toUpperCase()}`;
+    const entryAgentEl = document.getElementById("entry-agent-name");
+    if (entryAgentEl) entryAgentEl.textContent = displayName;
+    const entryCodeEl = document.getElementById("entry-code");
+    if (entryCodeEl) entryCodeEl.textContent = code;
+    const entryBriefEl = document.getElementById("entry-brief");
+    if (entryBriefEl && agentMessage) entryBriefEl.textContent = agentMessage;
+
+    // Header y bienvenida del briefing
+    const hudBadge = document.getElementById("hud-agent-badge");
+    if (hudBadge) hudBadge.textContent = displayName;
+    const callsignEl = document.getElementById("briefing-agent-callsign");
+    if (callsignEl) callsignEl.textContent = displayName;
+    const heroPillEl = document.getElementById("briefing-hero-pill");
+    if (heroPillEl) heroPillEl.textContent = selectedHero.label.toUpperCase();
+
+    // Tarjeta final RSVP
+    const passEl = document.getElementById("shield-pass");
+    if (passEl) {
+      passEl.style.setProperty("--hero-accent", selectedHero.accent);
+      passEl.style.setProperty("--hero-secondary", selectedHero.secondary);
+    }
+    const avatarEl = document.getElementById("pass-avatar");
+    if (avatarEl) avatarEl.innerHTML = selectedHero.svg;
+    const heroNameEl = document.getElementById("pass-hero-name");
+    if (heroNameEl) heroNameEl.textContent = selectedHero.label.toUpperCase();
+    const guestEl = document.getElementById("pass-guest-name");
+    if (guestEl) guestEl.textContent = displayName;
+    const guestsCountEl = document.getElementById("pass-guests-count");
+    if (guestsCountEl) {
+      guestsCountEl.textContent = countVal === "1" ? "1 lugar reservado" : `${countVal} lugares reservados`;
+    }
+    const codeEl = document.getElementById("pass-code");
+    if (codeEl) codeEl.textContent = code;
+  }
+
+  /* =========================================================
+     HIDRATACIÓN DEL SITIO Y OBJETIVOS DE MISIÓN
+     ========================================================= */
   function hydrateConfig() {
     document.querySelectorAll("[data-bind]").forEach((el) => {
       const key = el.getAttribute("data-bind");
@@ -76,7 +420,7 @@
     });
 
     if (cfg.protagonista) {
-      document.title = `Invitación Avengers • 10 de Diciembre | ${cfg.protagonista}`;
+      document.title = `Pase S.H.I.E.L.D. • Misión 10 de Diciembre | ${cfg.protagonista}`;
     }
 
     const mapsBtn = document.getElementById("btn-maps");
@@ -94,9 +438,7 @@
     }
 
     const gcalBtn = document.getElementById("btn-google-cal");
-    if (gcalBtn) {
-      gcalBtn.href = buildGoogleCalendarUrl();
-    }
+    if (gcalBtn) gcalBtn.href = buildGoogleCalendarUrl();
   }
 
   function renderItinerary() {
@@ -104,15 +446,18 @@
     if (!list) return;
     const items = Array.isArray(cfg.itinerario) ? cfg.itinerario : [];
     list.innerHTML = "";
-    items.forEach((step) => {
+    items.forEach((step, idx) => {
       const li = document.createElement("li");
-      li.className = "timeline-item";
+      li.className = "timeline-item tilt-3d reveal-3d";
+      li.setAttribute("data-tilt", "");
       li.innerHTML = `
         <span class="timeline-time"></span>
         <div class="timeline-content">
+          <span class="timeline-obj-label">OBJETIVO 0${idx + 1}</span>
           <h3></h3>
           <p></p>
         </div>
+        <span class="timeline-badge">ACTIVO</span>
       `;
       li.querySelector(".timeline-time").textContent = step.hora || "--:--";
       li.querySelector("h3").textContent = step.titulo || "";
@@ -145,88 +490,316 @@
       }
 
       const totalSec = Math.floor(diff / 1000);
-      const d = Math.floor(totalSec / 86400);
-      const h = Math.floor((totalSec % 86400) / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-
-      daysEl.textContent = pad(d);
-      hoursEl.textContent = pad(h);
-      minEl.textContent = pad(m);
-      secEl.textContent = pad(s);
+      daysEl.textContent = pad(Math.floor(totalSec / 86400));
+      hoursEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
+      minEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+      secEl.textContent = pad(totalSec % 60);
     }
 
     update();
     window.setInterval(update, 1000);
   }
 
-  function renderHeroRoster() {
-    const container = document.getElementById("hero-roster");
-    if (!container) return;
-    container.innerHTML = "";
+  /* =========================================================
+     PERSPECTIVA 3D TILT + REVELADO AL HACER SCROLL
+     ========================================================= */
+  function bindTiltEffects() {
+    if (reduceMotion) return;
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+      if (el.dataset.tiltBound) return;
+      el.dataset.tiltBound = "1";
 
-    HERO_ROSTER.forEach((hero) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hero-choice";
-      btn.setAttribute("role", "radio");
-      btn.setAttribute("aria-checked", hero.id === selectedHero.id ? "true" : "false");
-      btn.style.setProperty("--choice-color", hero.accent);
-      if (hero.id === selectedHero.id) btn.classList.add("is-selected");
-      btn.innerHTML = `${hero.svg}<span>${hero.label}</span>`;
+      el.addEventListener("pointermove", (ev) => {
+        if (ev.pointerType === "touch") return;
+        const rect = el.getBoundingClientRect();
+        const x = (ev.clientX - rect.left) / rect.width;
+        const y = (ev.clientY - rect.top) / rect.height;
+        const maxDeg = el.classList.contains("entry-pass") ? 11 : 7;
+        const ry = (x - 0.5) * maxDeg * 2;
+        const rx = (0.5 - y) * maxDeg * 2;
 
-      btn.addEventListener("click", () => {
-        selectedHero = hero;
-        playHudTone(680, 0.07);
-        renderHeroRoster();
-        updateDigitalPass();
+        el.classList.add("is-interacting");
+        el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
       });
 
-      container.appendChild(btn);
+      el.addEventListener("pointerleave", () => {
+        el.classList.remove("is-interacting");
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
-  function updateDigitalPass() {
-    const nameInput = document.getElementById("guest-name");
-    const countInput = document.getElementById("guest-count");
-    const passEl = document.getElementById("shield-pass");
-    const avatarEl = document.getElementById("pass-avatar");
-    const heroNameEl = document.getElementById("pass-hero-name");
-    const guestEl = document.getElementById("pass-guest-name");
-    const guestsCountEl = document.getElementById("pass-guests-count");
-    const codeEl = document.getElementById("pass-code");
+  function revealBriefingSections() {
+    const els = document.querySelectorAll(".reveal-3d");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
 
-    const rawName = (nameInput?.value || "").trim();
-    const guestName = rawName ? rawName.toUpperCase() : "AGENTE INVITADO";
-    const countVal = countInput?.value || "1";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
 
-    if (passEl) {
-      passEl.style.setProperty("--hero-accent", selectedHero.accent);
-      passEl.style.setProperty("--hero-secondary", selectedHero.secondary);
-    }
-    if (avatarEl) avatarEl.innerHTML = selectedHero.svg;
-    if (heroNameEl) heroNameEl.textContent = selectedHero.label.toUpperCase();
-    if (guestEl) guestEl.textContent = guestName;
-    if (guestsCountEl) {
-      guestsCountEl.textContent = countVal === "1" ? "1 lugar reservado" : `${countVal} lugares reservados`;
-    }
-    if (codeEl) {
-      const seed = (rawName || selectedHero.id)
-        .split("")
-        .reduce((acc, ch) => acc + ch.charCodeAt(0), 120);
-      codeEl.textContent = `AVG-1210-${String(seed % 900 + 100)}`;
-    }
+    els.forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index * 45, 240)}ms`;
+      observer.observe(el);
+    });
   }
 
+  /* =========================================================
+     CANVAS 3D PARALLAX Y EXPLOSIÓN DE PARTÍCULAS
+     ========================================================= */
+  function initCosmicEngine() {
+    const canvas = document.getElementById("cosmic-bg");
+    if (!canvas) return { burst: () => {} };
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return { burst: () => {} };
+
+    let width = 0;
+    let height = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const stars = Array.from({ length: 85 }, () => {
+      const depth = Math.random() * 0.8 + 0.25;
+      return {
+        x: Math.random(),
+        y: Math.random(),
+        depth,
+        r: depth * 2.1,
+        vy: -(depth * 0.00048 + 0.0001),
+        color: Math.random() > 0.7 ? "rgba(245, 196, 81, 0.72)" : "rgba(56, 189, 248, 0.62)"
+      };
+    });
+
+    const sparks = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function burst(cx, cy, accentColor) {
+      if (reduceMotion) return;
+      for (let i = 0; i < 65; i += 1) {
+        const angle = (Math.PI * 2 * i) / 65 + Math.random() * 0.25;
+        const speed = Math.random() * 7.5 + 2.5;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          size: Math.random() * 3.2 + 1.5,
+          color: i % 3 === 0 ? "#f5c451" : i % 3 === 1 ? accentColor : "#38bdf8"
+        });
+      }
+    }
+
+    window.addEventListener("pointermove", (ev) => {
+      pointerX = (ev.clientX / Math.max(1, width) - 0.5) * 28;
+      pointerY = (ev.clientY / Math.max(1, height) - 0.5) * 22;
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      stars.forEach((p) => {
+        if (!reduceMotion) {
+          p.y += p.vy;
+          if (p.y < -0.02) p.y = 1.02;
+        }
+        const px = p.x * width - pointerX * p.depth;
+        const py = p.y * height - pointerY * p.depth;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy *= 0.96;
+        s.life -= 0.022;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = s.life;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (!reduceMotion || sparks.length > 0) {
+        window.requestAnimationFrame(draw);
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    draw();
+
+    return { burst };
+  }
+
+  /* =========================================================
+     TRANSICIÓN DE ENTRADA -> EXPEDIENTE DESBLOQUEADO
+     ========================================================= */
+  function openBriefingImmediate() {
+    const gate = document.getElementById("mission-gate");
+    const briefing = document.getElementById("mission-briefing");
+    const breach = document.getElementById("breach-overlay");
+    if (breach) breach.classList.remove("is-active");
+    if (gate) gate.hidden = true;
+    if (briefing) {
+      briefing.hidden = false;
+      briefing.classList.add("is-entering");
+    }
+    document.body.classList.remove("is-locked");
+    bindTiltEffects();
+    revealBriefingSections();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function returnToEntryGate() {
+    const gate = document.getElementById("mission-gate");
+    const briefing = document.getElementById("mission-briefing");
+    const entryCard = document.getElementById("entry-card");
+    const statusEl = document.getElementById("entry-status");
+    const shockwave = document.getElementById("gate-shockwave");
+    const breachProg = document.getElementById("breach-progress");
+    const breachPct = document.getElementById("breach-percent");
+
+    isTransitioning = false;
+    if (breachProg) breachProg.style.width = "0%";
+    if (breachPct) breachPct.textContent = "0%";
+    if (briefing) {
+      briefing.hidden = true;
+      briefing.classList.remove("is-entering");
+    }
+    if (gate) {
+      gate.hidden = false;
+      gate.classList.remove("is-exiting");
+    }
+    if (entryCard) entryCard.classList.remove("is-confirmed");
+    if (shockwave) shockwave.classList.remove("is-firing");
+    if (statusEl) {
+      statusEl.textContent = "ESPERANDO CONFIRMACIÓN";
+      statusEl.className = "status-pending";
+    }
+    document.body.classList.add("is-locked");
+    window.scrollTo({ top: 0, behavior: "auto" });
+    playHudTone(520, 0.08);
+  }
+
+  function launchConfirmationSequence(cosmic) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    const entryInput = document.getElementById("entry-name-input");
+    const guestInput = document.getElementById("guest-name");
+    if (entryInput && entryInput.value.trim()) {
+      agentName = entryInput.value.trim();
+      if (guestInput) guestInput.value = agentName;
+    }
+    syncAllCards();
+
+    soundEnabled = true;
+    const soundBtn = document.getElementById("sound-toggle");
+    if (soundBtn) {
+      soundBtn.setAttribute("aria-pressed", "true");
+      soundBtn.querySelector(".sound-icon").textContent = "🔊";
+    }
+    playCinematicConfirmSound();
+
+    const entryCard = document.getElementById("entry-card");
+    const statusEl = document.getElementById("entry-status");
+    const shockwave = document.getElementById("gate-shockwave");
+    const gate = document.getElementById("mission-gate");
+    const breach = document.getElementById("breach-overlay");
+    const breachEmblem = document.getElementById("breach-emblem");
+    const breachTitle = document.getElementById("breach-title");
+    const breachSub = document.getElementById("breach-subtitle");
+    const breachProg = document.getElementById("breach-progress");
+    const breachPct = document.getElementById("breach-percent");
+
+    if (entryCard) {
+      entryCard.classList.add("is-confirmed");
+      const rect = entryCard.getBoundingClientRect();
+      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, selectedHero.accent);
+    }
+
+    if (shockwave) {
+      shockwave.classList.remove("is-firing");
+      void shockwave.offsetWidth;
+      shockwave.classList.add("is-firing");
+    }
+
+    if (statusEl) {
+      statusEl.textContent = "CONFIRMADO ✓";
+      statusEl.className = "status-ready";
+    }
+
+    const displayName = (agentName || "AGENTE INVITADO").toUpperCase();
+    if (breachEmblem) breachEmblem.innerHTML = selectedHero.svg;
+    if (breachTitle) breachTitle.textContent = `¡BIENVENIDO, ${displayName}!`;
+    if (breachSub) {
+      breachSub.textContent = `Desbloqueando expediente de ${cfg.protagonista || "Anuar"} • 10 de Diciembre`;
+    }
+
+    const waitBase = reduceMotion ? 180 : 420;
+    window.setTimeout(() => {
+      if (breach) breach.classList.add("is-active");
+
+      let pct = 0;
+      const stepMs = reduceMotion ? 20 : 28;
+      const timer = window.setInterval(() => {
+        pct = Math.min(100, pct + (reduceMotion ? 25 : 3));
+        if (breachProg) breachProg.style.width = `${pct}%`;
+        if (breachPct) breachPct.textContent = `${pct}%`;
+
+        if (pct >= 100) {
+          window.clearInterval(timer);
+          if (gate) gate.classList.add("is-exiting");
+          window.setTimeout(() => {
+            openBriefingImmediate();
+            isTransitioning = false;
+          }, reduceMotion ? 100 : 420);
+        }
+      }, stepMs);
+    }, waitBase);
+  }
+
+  /* =========================================================
+     CALENDARIO, WHATSAPP Y DESCARGA DE PASE PNG
+     ========================================================= */
   function buildRsvpMessage() {
-    const name = (document.getElementById("guest-name")?.value || "").trim() || "Un recluta";
+    const name = (document.getElementById("guest-name")?.value || agentName || "").trim() || "Un recluta";
     const count = document.getElementById("guest-count")?.value || "1";
     const note = (document.getElementById("guest-note")?.value || "").trim();
     const lines = [
-      `¡Hola! Confirmo mi asistencia a la misión de ${cfg.protagonista || "Doydo"} el 10 de diciembre 🛡️⚡`,
-      `• Nombre: ${name}`,
-      `• Vengador elegido: ${selectedHero.label}`,
-      `• Asistentes: ${count}`
+      `¡Hola! Confirmo asistencia a la misión de ${cfg.protagonista || "Anuar"} el 10 de diciembre 🛡️⚡`,
+      `• Agente: ${name}`,
+      `• Vengador: ${selectedHero.label} (${agentRank})`,
+      `• Lugares: ${count}`
     ];
     if (note) lines.push(`• Mensaje: "${note}"`);
     return lines.join("\n");
@@ -247,7 +820,7 @@
     const { start, end } = getEventDates();
     const params = new URLSearchParams({
       action: "TEMPLATE",
-      text: `${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Doydo"}`,
+      text: `${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Anuar"}`,
       dates: `${formatUtcCalendarStamp(start)}/${formatUtcCalendarStamp(end)}`,
       details: cfg.subtitulo || "Misión especial temática Avengers el 10 de diciembre.",
       location: `${cfg.lugarNombre || ""} ${cfg.direccion || ""}`.trim()
@@ -262,11 +835,11 @@
       "VERSION:2.0",
       "PRODID:-//InvitacionDoydo//Avengers10Dic//ES",
       "BEGIN:VEVENT",
-      `UID:invitacion-doydo-20261210@shield`,
+      "UID:invitacion-anuar-20261210@shield",
       `DTSTAMP:${formatUtcCalendarStamp(new Date())}`,
       `DTSTART:${formatUtcCalendarStamp(start)}`,
       `DTEND:${formatUtcCalendarStamp(end)}`,
-      `SUMMARY:${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Doydo"}`,
+      `SUMMARY:${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Anuar"}`,
       `DESCRIPTION:${(cfg.subtitulo || "").replace(/\n/g, " ")}`,
       `LOCATION:${`${cfg.lugarNombre || ""} ${cfg.direccion || ""}`.trim()}`,
       "END:VEVENT",
@@ -291,7 +864,7 @@
 
     const grad = ctx.createLinearGradient(0, 0, 960, 540);
     grad.addColorStop(0, "#0b142c");
-    grad.addColorStop(1, "#060913");
+    grad.addColorStop(1, "#050812");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 960, 540);
 
@@ -311,7 +884,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = selectedHero.secondary;
     ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText(selectedHero.label.toUpperCase(), 64, 178);
+    ctx.fillText(`${selectedHero.label.toUpperCase()} • ${agentRank.toUpperCase()}`, 64, 178);
 
     const guestName = document.getElementById("pass-guest-name")?.textContent || "AGENTE INVITADO";
     ctx.fillStyle = "#ffffff";
@@ -338,78 +911,62 @@
 
     ctx.fillStyle = "#f5c451";
     ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText((cfg.protagonista || "Doydo").slice(0, 18), 64, 460);
+    ctx.fillText((cfg.protagonista || "Anuar").slice(0, 18), 64, 460);
     ctx.fillStyle = "#ffffff";
     ctx.fillText((cfg.horaTexto || "10 Dic").slice(0, 18), 380, 460);
     ctx.fillStyle = "#34d399";
-    ctx.fillText("CONFIRMADO", 680, 460);
+    ctx.fillText("CONFIRMADO ✓", 680, 460);
 
     const link = document.createElement("a");
-    link.download = "pase-avengers-10-dic.png";
+    link.download = `pase-avengers-${guestName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
 
-  function initStarfieldCanvas() {
-    const canvas = document.getElementById("cosmic-bg");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  /* =========================================================
+     EVENTOS E INICIALIZACIÓN
+     ========================================================= */
+  function wireEvents(cosmic) {
+    const entryNameInput = document.getElementById("entry-name-input");
+    const guestNameInput = document.getElementById("guest-name");
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = 0;
-    let height = 0;
-    const particles = Array.from({ length: 55 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.8 + 0.5,
-      vy: -(Math.random() * 0.00045 + 0.00012),
-      color: Math.random() > 0.72 ? "rgba(245, 196, 81, 0.55)" : "rgba(56, 189, 248, 0.45)"
-    }));
+    entryNameInput?.addEventListener("input", () => {
+      agentName = entryNameInput.value;
+      if (guestNameInput) guestNameInput.value = agentName;
+      syncAllCards();
+    });
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
+    guestNameInput?.addEventListener("input", () => {
+      agentName = guestNameInput.value;
+      if (entryNameInput) entryNameInput.value = agentName;
+      syncAllCards();
+    });
 
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach((p) => {
-        if (!reduceMotion) {
-          p.y += p.vy;
-          if (p.y < -0.02) p.y = 1.02;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-      });
-      if (!reduceMotion) window.requestAnimationFrame(draw);
-    }
+    document.getElementById("guest-count")?.addEventListener("change", syncAllCards);
 
-    resize();
-    window.addEventListener("resize", resize);
-    draw();
-  }
+    document.getElementById("btn-confirm-mission")?.addEventListener("click", () => {
+      launchConfirmationSequence(cosmic);
+    });
 
-  function wireEvents() {
+    document.getElementById("btn-replay-gate")?.addEventListener("click", returnToEntryGate);
+
     const soundBtn = document.getElementById("sound-toggle");
     soundBtn?.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.setAttribute("aria-pressed", String(soundEnabled));
       soundBtn.querySelector(".sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
-      if (soundEnabled) playHudTone(740, 0.1);
+      if (soundEnabled) playHudTone(760, 0.1);
     });
 
     const reactorBtn = document.getElementById("reactor-trigger");
     reactorBtn?.addEventListener("click", () => {
       reactorBtn.classList.add("overdrive");
-      playHudTone(520, 0.14);
+      playHudTone(520, 0.15);
+      const rect = reactorBtn.getBoundingClientRect();
+      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, "#38bdf8");
       window.setTimeout(() => reactorBtn.classList.remove("overdrive"), 700);
     });
 
-    document.getElementById("guest-name")?.addEventListener("input", updateDigitalPass);
-    document.getElementById("guest-count")?.addEventListener("change", updateDigitalPass);
     document.getElementById("btn-download-ics")?.addEventListener("click", downloadIcs);
     document.getElementById("btn-download-pass")?.addEventListener("click", () => {
       playHudTone(820, 0.09);
@@ -436,9 +993,9 @@
         return;
       }
 
-      playHudTone(760, 0.12);
+      playHudTone(780, 0.12);
       const statusEl = document.getElementById("pass-status");
-      if (statusEl) statusEl.textContent = "PASE ACTIVADO ✓";
+      if (statusEl) statusEl.textContent = "CONFIRMADO ✓";
 
       const msg = buildRsvpMessage();
       const digits = (cfg.whatsappNumero || "").replace(/\D/g, "");
@@ -449,20 +1006,26 @@
         try {
           await navigator.clipboard.writeText(msg);
           if (feedback) {
-            feedback.textContent = "Pase activado y mensaje copiado (falta configurar whatsappNumero en js/config.js).";
+            feedback.textContent = "Pase listo y mensaje copiado (configura whatsappNumero en js/config.js para envío directo).";
           }
         } catch {
-          if (feedback) feedback.textContent = "Pase activado. Configura whatsappNumero en js/config.js para envío directo.";
+          if (feedback) feedback.textContent = "Pase listo. Configura whatsappNumero en js/config.js para envío directo.";
         }
       }
     });
   }
 
+  const { startUnlocked } = resolveInitialRecruit();
   hydrateConfig();
   renderItinerary();
-  renderHeroRoster();
-  updateDigitalPass();
+  renderHeroSelectors();
+  syncAllCards();
   startCountdown();
-  initStarfieldCanvas();
-  wireEvents();
+  const cosmic = initCosmicEngine();
+  bindTiltEffects();
+  wireEvents(cosmic);
+
+  if (startUnlocked) {
+    openBriefingImmediate();
+  }
 })();

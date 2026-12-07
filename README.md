@@ -1,43 +1,39 @@
-# Invitación Avengers • 10 de Diciembre (Doydo)
+# Invitación Avengers • 10 de Diciembre
 
-Sitio web estático preparado para **GitHub Pages**, con temática Avengers/S.H.I.E.L.D. para el **jueves 10 de diciembre de 2026**, acompañado de una herramienta local de **previsualización con Hot-Reload**.
+Sitio web estático preparado para **GitHub Pages**, con experiencia de entrada tipo **videojuego táctico + Avengers en 3D** pensada para niños, acompañada de una herramienta local de **previsualización con Hot-Reload**.
 
-## 1. Previsualización local con Hot-Reload
+## 1. Cómo funciona la experiencia para los 6 amiguitos
 
-No necesitas instalar dependencias (`node_modules` no es necesario). Solo requiere Node.js >= 18.
+1. Cada invitado recibe su enlace personalizado (por ejemplo `?agente=agente1`, `?agente=agente2`, ..., `?agente=agente6`).
+2. Al abrirlo, inicia en la **tarjeta S.H.I.E.L.D. // AVENGERS PASS en 3D** personalizada con su nombre, rango y emblema de héroe.
+3. Al pulsar **CONFIRMAR MISIÓN**, se activa la secuencia animada de desbloqueo con **audio cinematográfico** y se revela la información completa del evento (fecha, hora, lugar, objetivos e itinerario, y pase descargable en PNG).
 
-- En Windows puedes ejecutar directamente:
+## 2. Previsualización local con Hot-Reload
+
+No requiere instalar paquetes (`node_modules` no es necesario), solo Node.js >= 18.
+
+- En Windows:
   ```cmd
   preview.cmd
   ```
-- O desde terminal:
+- O en terminal:
   ```powershell
   node scripts/preview-server.mjs --open
   ```
 
-Esto levantará dos rutas locales:
-- **Sitio en vivo con Hot-Reload:** `http://localhost:4173/`
-- **Preview Studio (móvil/tablet/escritorio + editor en vivo):** `http://localhost:4173/preview`
-
-Cualquier cambio en `css/styles.css` se inyecta en caliente sin recargar la página, y cualquier cambio en `index.html` o `js/` recarga automáticamente al instante.
-
-## 2. Personalizar los datos del evento
-
-Edita el archivo [js/config.js](js/config.js) manualmente o desde el panel lateral en `/preview`:
-- `protagonista`, `titulo`, `subtitulo`
-- `fechaTexto`, `horaTexto`, `fechaISO`
-- `lugarNombre`, `direccion`, `mapsUrl`
-- `vestimenta`, `whatsappNumero`, `itinerario`
+En el **Preview Studio** (`/preview`) tienes:
+- Vista en vivo para escritorio, tablet y móvil (`390px` y `360px`).
+- Pestaña **Datos Misión** para editar hora, lugar, dirección, Google Maps y WhatsApp con Hot-Reload.
+- Pestaña **6 Amiguitos / Links** para editar los nombres, héroes y rangos de los 6 invitados, probar la entrada de cada uno y copiar su enlace listo para enviar por WhatsApp.
 
 ## 3. Publicar en GitHub Pages
 
-1. Crea un repositorio en GitHub (por ejemplo `invitacionDoydo`).
-2. Conecta tu repositorio remoto y sube la rama `main`:
+1. Conecta tu repositorio remoto y sube la rama `main`:
    ```powershell
    git remote add origin https://github.com/TU_USUARIO/invitacionDoydo.git
    git push -u origin main
    ```
-3. En GitHub ve a **Settings → Pages**:
+2. En GitHub ve a **Settings → Pages**:
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` / `/ (root)`
-   - Guarda los cambios. En 1–2 minutos tu invitación estará en línea.
+   - Guarda los cambios.

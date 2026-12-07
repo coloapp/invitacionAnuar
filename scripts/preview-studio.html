@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preview Studio • Hot-Reload | Invitación Doydo</title>
+  <title>Preview Studio • Hot-Reload | Invitación Avengers</title>
   <style>
     :root {
       --bg: #050812;
@@ -99,7 +99,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 375px 1fr;
       min-height: 0;
     }
 
@@ -111,11 +111,45 @@
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
+      max-height: calc(100vh - 58px);
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 0.65rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 196, 81, 0.14);
+      color: var(--gold);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
     .sidebar h2 {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold);
@@ -124,24 +158,62 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.28rem;
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .field input,
+    .field select,
     .field textarea {
       width: 100%;
-      padding: 0.5rem 0.65rem;
+      padding: 0.48rem 0.62rem;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.25);
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+    }
+
+    .recruit-card {
+      padding: 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(12, 19, 38, 0.8);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .recruit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .recruit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .recruit-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .recruit-actions .tool-btn {
+      flex: 1;
+      padding: 0.34rem 0.5rem;
+      font-size: 0.74rem;
+      text-align: center;
     }
 
     .save-row {
@@ -149,6 +221,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
+      padding-top: 0.25rem;
     }
 
     .status-note {
@@ -177,9 +250,9 @@
       padding: 0;
       display: grid;
       gap: 0.3rem;
-      max-height: 140px;
+      max-height: 120px;
       overflow-y: auto;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -208,7 +281,7 @@
       min-height: 540px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      background: #060913;
+      background: #050812;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       transition: width 0.25s ease;
@@ -226,6 +299,7 @@
       }
 
       .sidebar {
+        max-height: none;
         border-right: 0;
         border-bottom: 1px solid var(--border);
       }
@@ -239,7 +313,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span>⚡ Preview Studio • Invitación Doydo</span>
+      <span>⚡ Preview Studio • Misión 10 Dic</span>
       <span id="live-pill" class="live-pill">● Hot-Reload activo</span>
     </div>
 
@@ -248,58 +322,76 @@
       <button type="button" class="tool-btn" data-width="768px">📲 Tablet</button>
       <button type="button" class="tool-btn" data-width="390px">📱 Móvil 390</button>
       <button type="button" class="tool-btn" data-width="360px">📱 Compacto 360</button>
+      <button type="button" class="tool-btn" id="btn-mode-entry">🎬 Entrada 3D</button>
+      <button type="button" class="tool-btn" id="btn-mode-unlocked">📖 Ver info</button>
       <button type="button" class="tool-btn" id="btn-reload-frame">↻ Recargar</button>
-      <a class="tool-btn primary" href="/" target="_blank" rel="noopener noreferrer">Abrir sitio ↗</a>
+      <a class="tool-btn primary" id="link-open-site" href="/" target="_blank" rel="noopener noreferrer">Abrir sitio ↗</a>
     </div>
   </header>
 
   <div class="workspace">
     <aside class="sidebar">
-      <h2>Editor rápido (js/config.js)</h2>
+      <div class="tab-row">
+        <button type="button" class="tab-btn active" data-tab="mission">Datos Misión</button>
+        <button type="button" class="tab-btn" data-tab="squad">6 Amiguitos / Links</button>
+      </div>
 
-      <div class="field">
-        <label for="cfg-protagonista">Protagonista</label>
-        <input id="cfg-protagonista" type="text" />
+      <div class="tab-panel" id="panel-mission">
+        <h2>Editor de evento (js/config.js)</h2>
+
+        <div class="field">
+          <label for="cfg-protagonista">Protagonista</label>
+          <input id="cfg-protagonista" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-titulo">Título principal</label>
+          <input id="cfg-titulo" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-subtitulo">Subtítulo</label>
+          <textarea id="cfg-subtitulo" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="cfg-fechaTexto">Texto de fecha</label>
+          <input id="cfg-fechaTexto" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-horaTexto">Hora</label>
+          <input id="cfg-horaTexto" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-lugarNombre">Nombre del lugar</label>
+          <input id="cfg-lugarNombre" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-direccion">Dirección</label>
+          <input id="cfg-direccion" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-mapsUrl">URL de Google Maps</label>
+          <input id="cfg-mapsUrl" type="url" placeholder="https://maps.google.com/..." />
+        </div>
+        <div class="field">
+          <label for="cfg-vestimenta">Código de vestimenta</label>
+          <input id="cfg-vestimenta" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-whatsappNumero">WhatsApp RSVP (con código de país)</label>
+          <input id="cfg-whatsappNumero" type="text" placeholder="5215512345678" />
+        </div>
+        <div class="field">
+          <label for="cfg-mensajeExtra">Mensaje extra</label>
+          <textarea id="cfg-mensajeExtra" rows="2"></textarea>
+        </div>
       </div>
-      <div class="field">
-        <label for="cfg-titulo">Título principal</label>
-        <input id="cfg-titulo" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-subtitulo">Subtítulo</label>
-        <textarea id="cfg-subtitulo" rows="2"></textarea>
-      </div>
-      <div class="field">
-        <label for="cfg-fechaTexto">Texto de fecha</label>
-        <input id="cfg-fechaTexto" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-horaTexto">Hora</label>
-        <input id="cfg-horaTexto" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-lugarNombre">Nombre del lugar</label>
-        <input id="cfg-lugarNombre" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-direccion">Dirección</label>
-        <input id="cfg-direccion" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-mapsUrl">URL de Google Maps</label>
-        <input id="cfg-mapsUrl" type="url" placeholder="https://maps.google.com/..." />
-      </div>
-      <div class="field">
-        <label for="cfg-vestimenta">Código de vestimenta</label>
-        <input id="cfg-vestimenta" type="text" />
-      </div>
-      <div class="field">
-        <label for="cfg-whatsappNumero">WhatsApp RSVP (con código de país)</label>
-        <input id="cfg-whatsappNumero" type="text" placeholder="5215512345678" />
-      </div>
-      <div class="field">
-        <label for="cfg-mensajeExtra">Mensaje extra</label>
-        <textarea id="cfg-mensajeExtra" rows="2"></textarea>
+
+      <div class="tab-panel" id="panel-squad" hidden>
+        <h2>Tarjetas personalizadas (6 amiguitos)</h2>
+        <div class="field">
+          <label for="cfg-baseUrlGitHubPages">Tu URL de GitHub Pages (para copiar links)</label>
+          <input id="cfg-baseUrlGitHubPages" type="url" placeholder="https://usuario.github.io/invitacionDoydo/" />
+        </div>
+        <div id="recruits-editor" class="tab-panel"></div>
       </div>
 
       <div class="save-row">
@@ -317,7 +409,7 @@
 
     <main class="stage">
       <div class="stage-meta">
-        <span>Vista previa conectada a <code>/</code></span>
+        <span>Vista actual: <code id="current-route">/</code></span>
         <span id="lan-url"></span>
       </div>
       <div class="device-frame" id="device-frame">
@@ -338,7 +430,17 @@
       "mapsUrl",
       "vestimenta",
       "whatsappNumero",
-      "mensajeExtra"
+      "mensajeExtra",
+      "baseUrlGitHubPages"
+    ];
+
+    const HERO_OPTIONS = [
+      { id: "iron", label: "Iron Tech" },
+      { id: "cap", label: "Capitán Escudo" },
+      { id: "thor", label: "Dios del Trueno" },
+      { id: "hulk", label: "Fuerza Gamma" },
+      { id: "widow", label: "Agente Sigilo" },
+      { id: "hawkeye", label: "Arquero Táctico" }
     ];
 
     const frame = document.getElementById("preview-frame");
@@ -346,6 +448,16 @@
     const livePill = document.getElementById("live-pill");
     const logList = document.getElementById("log-list");
     const saveStatus = document.getElementById("save-status");
+    const currentRouteEl = document.getElementById("current-route");
+    const openSiteLink = document.getElementById("link-open-site");
+
+    let currentConfig = {};
+
+    function setPreviewRoute(route) {
+      frame.src = route;
+      currentRouteEl.textContent = route;
+      openSiteLink.href = route;
+    }
 
     function pushLog(message) {
       if (logList.firstElementChild?.textContent === "Esperando cambios en archivos...") {
@@ -359,6 +471,80 @@
       }
     }
 
+    function buildFriendShareUrl(recruitId) {
+      const customBase = (document.getElementById("cfg-baseUrlGitHubPages")?.value || "").trim();
+      const base = customBase
+        ? customBase.replace(/\/+$/, "") + "/"
+        : window.location.origin + "/";
+      return `${base}?agente=${encodeURIComponent(recruitId)}`;
+    }
+
+    function renderRecruitsEditor(reclutas) {
+      const container = document.getElementById("recruits-editor");
+      container.innerHTML = "";
+      const list = Array.isArray(reclutas) ? reclutas : [];
+
+      list.forEach((rec, idx) => {
+        const card = document.createElement("div");
+        card.className = "recruit-card";
+        card.dataset.index = String(idx);
+
+        const optionsHtml = HERO_OPTIONS.map(
+          (h) => `<option value="${h.id}" ${h.id === rec.heroe ? "selected" : ""}>${h.label}</option>`
+        ).join("");
+
+        card.innerHTML = `
+          <div class="recruit-head">
+            <span>Amiguito #${idx + 1} (${rec.id || `agente${idx + 1}`})</span>
+            <span>${rec.codigo || ""}</span>
+          </div>
+          <div class="recruit-grid">
+            <div class="field">
+              <label>Nombre</label>
+              <input type="text" data-rfield="nombre" />
+            </div>
+            <div class="field">
+              <label>Héroe</label>
+              <select data-rfield="heroe">${optionsHtml}</select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Rango táctico</label>
+            <input type="text" data-rfield="rango" />
+          </div>
+          <div class="field">
+            <label>Mensaje de entrada</label>
+            <input type="text" data-rfield="mensaje" />
+          </div>
+          <div class="recruit-actions">
+            <button type="button" class="tool-btn" data-preview-agent="${rec.id}">👁️ Probar entrada</button>
+            <button type="button" class="tool-btn primary" data-copy-agent="${rec.id}">🔗 Copiar link</button>
+          </div>
+        `;
+
+        card.querySelector('[data-rfield="nombre"]').value = rec.nombre || "";
+        card.querySelector('[data-rfield="rango"]').value = rec.rango || "";
+        card.querySelector('[data-rfield="mensaje"]').value = rec.mensaje || "";
+
+        card.querySelector("[data-preview-agent]").addEventListener("click", () => {
+          setPreviewRoute(`/?agente=${encodeURIComponent(rec.id)}`);
+        });
+
+        card.querySelector("[data-copy-agent]").addEventListener("click", async () => {
+          const shareUrl = buildFriendShareUrl(rec.id);
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            saveStatus.textContent = `Link de ${rec.nombre || rec.id} copiado ✓`;
+          } catch {
+            saveStatus.textContent = shareUrl;
+          }
+          setTimeout(() => { saveStatus.textContent = ""; }, 2600);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
     async function loadInfoAndConfig() {
       const [infoRes, cfgRes] = await Promise.all([
         fetch("/__api/info"),
@@ -366,6 +552,7 @@
       ]);
       const info = await infoRes.json();
       const cfg = await cfgRes.json();
+      currentConfig = cfg;
 
       if (info.lanUrl) {
         document.getElementById("lan-url").textContent = `• Móvil en misma red: ${info.lanUrl}`;
@@ -374,6 +561,7 @@
         const input = document.getElementById("cfg-" + key);
         if (input) input.value = cfg[key] || "";
       });
+      renderRecruitsEditor(cfg.reclutas);
     }
 
     async function saveConfig() {
@@ -382,6 +570,22 @@
         const input = document.getElementById("cfg-" + key);
         if (input) payload[key] = input.value;
       });
+
+      const baseRecruits = Array.isArray(currentConfig.reclutas) ? currentConfig.reclutas : [];
+      const cards = document.querySelectorAll("#recruits-editor .recruit-card");
+      if (cards.length > 0) {
+        payload.reclutas = Array.from(cards).map((card, idx) => {
+          const prev = baseRecruits[idx] || { id: `agente${idx + 1}`, codigo: `AVG-1210-00${idx + 1}` };
+          return {
+            ...prev,
+            nombre: card.querySelector('[data-rfield="nombre"]').value.trim() || prev.nombre,
+            heroe: card.querySelector('[data-rfield="heroe"]').value,
+            rango: card.querySelector('[data-rfield="rango"]').value.trim() || prev.rango,
+            mensaje: card.querySelector('[data-rfield="mensaje"]').value.trim() || prev.mensaje
+          };
+        });
+      }
+
       const res = await fetch("/__api/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -395,12 +599,32 @@
       }
     }
 
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-mission").hidden = target !== "mission";
+        document.getElementById("panel-squad").hidden = target !== "squad";
+      });
+    });
+
     document.querySelectorAll("[data-width]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-width]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         deviceFrame.style.width = btn.getAttribute("data-width");
       });
+    });
+
+    document.getElementById("btn-mode-entry").addEventListener("click", () => {
+      const firstId = currentConfig.reclutas?.[0]?.id;
+      setPreviewRoute(firstId ? `/?agente=${encodeURIComponent(firstId)}` : "/");
+    });
+
+    document.getElementById("btn-mode-unlocked").addEventListener("click", () => {
+      const firstId = currentConfig.reclutas?.[0]?.id;
+      setPreviewRoute(firstId ? `/?agente=${encodeURIComponent(firstId)}&unlocked=1` : "/?unlocked=1");
     });
 
     document.getElementById("btn-reload-frame").addEventListener("click", () => {
