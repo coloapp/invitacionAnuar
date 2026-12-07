@@ -1086,6 +1086,22 @@ footer,
   gap: 0.85rem 1.25rem;
 }
 
+.briefing-callout.alert-secret {
+  border-color: rgba(225, 29, 72, 0.6);
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.16), rgba(245, 196, 81, 0.1), rgba(13, 21, 42, 0.88));
+  box-shadow: 0 12px 32px rgba(225, 29, 72, 0.16);
+}
+
+.briefing-callout.alert-secret .callout-badge {
+  background: linear-gradient(135deg, #e11d48, #f59e0b);
+  color: #ffffff;
+}
+
+.telemetry-pill.telemetry-secret {
+  border-color: rgba(225, 29, 72, 0.55);
+  color: #fda4af;
+}
+
 .callout-badge {
   padding: 0.28rem 0.65rem;
   border-radius: 6px;

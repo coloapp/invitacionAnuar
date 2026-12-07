@@ -1,19 +1,19 @@
 // Configuración central de la invitación.
 // Puedes editar este archivo directamente o usar la herramienta /preview para actualizarlo con hot-reload.
 window.INVITATION_CONFIG = {
-  "protagonista": "Anuar",
-  "badgeTop": "INICIATIVA VENGADORES • ACCESO NIVEL 7",
-  "titulo": "¡Vengadores, reúnanse!",
-  "subtitulo": "Estás convocado a la misión especial de Festeja a Ricardo este 10 de diciembre. Tu presencia es indispensable para completar el escuadrón.",
+  "protagonista": "Ricardo Anuar",
+  "badgeTop": "OPERACIÓN ULTRA SECRETA • FIESTA SORPRESA",
+  "titulo": "¡Misión Sorpresa: Ricardo Anuar!",
+  "subtitulo": "¡Shhh! Este jueves 10 de diciembre celebramos a Ricardo Anuar con una fiesta sorpresa. Él NO sabe nada: necesitamos sigilo absoluto y puntualidad total.",
   "fechaISO": "2026-12-10T18:00:00-06:00",
   "fechaTexto": "Jueves 10 de Diciembre, 2026",
-  "horaTexto": "6:00 PM (Por confirmar)",
-  "lugarNombre": "Torre Avengers / Lugar privado de amistad",
-  "direccion": "Dirección por definir (edítala en js/config.js o desde /preview)",
+  "horaTexto": "Por confirmar (¡Puntualidad total!)",
+  "lugarNombre": "Torre Avengers / Lugar privado",
+  "direccion": "Ubicación por confirmar",
   "mapsUrl": "",
   "vestimenta": "Temática Avengers o outfit casual heroico",
   "whatsappNumero": "",
-  "mensajeExtra": "Prepara tu mejor energía heroica: habrá dinámicas, música, botana y el momento especial de la misión.",
+  "mensajeExtra": "⚠️ CÓDIGO ROJO DE SIGILO: Ricardo Anuar NO sabe de esta fiesta. Llega estrictamente puntual para estar escondidos y listos antes de que él llegue.",
   "baseUrlGitHubPages": "",
   "reclutas": [
     {
@@ -22,7 +22,7 @@ window.INVITATION_CONFIG = {
       "heroe": "iron",
       "rango": "ASALTO MARK LXXXV",
       "codigo": "AVG-1210-001",
-      "mensaje": "Tu armadura está lista. Confirma tu despliegue para desbloquear las coordenadas secretas."
+      "mensaje": "Misión secreta Nivel 7: Ricardo Anuar no sabe nada. Confirma para ver la hora exacta y llegar antes que él."
     },
     {
       "id": "agente2",
@@ -30,7 +30,7 @@ window.INVITATION_CONFIG = {
       "heroe": "cap",
       "rango": "COMANDANTE TÁCTICO",
       "codigo": "AVG-1210-002",
-      "mensaje": "El escuadrón necesita tu liderazgo en el frente. Confirma para abrir el expediente."
+      "mensaje": "Operación Sorpresa en marcha. Tu puntualidad es clave para no arruinar el secreto. Pulsa confirmar."
     },
     {
       "id": "agente3",
@@ -38,7 +38,7 @@ window.INVITATION_CONFIG = {
       "heroe": "thor",
       "rango": "OPERADOR DE TRUENO",
       "codigo": "AVG-1210-003",
-      "mensaje": "Tormenta cargada al 100%. Pulsa confirmar para iniciar la misión del 10 de diciembre."
+      "mensaje": "¡Shhh! Misión clasificada para el 10 de diciembre. Confirma asistencia para desbloquear el cuartel."
     },
     {
       "id": "agente4",
@@ -46,7 +46,7 @@ window.INVITATION_CONFIG = {
       "heroe": "hulk",
       "rango": "FUERZA DE CHOQUE",
       "codigo": "AVG-1210-004",
-      "mensaje": "Energía Gamma detectada. Desbloquea tu acceso para ver hora, sede y objetivos."
+      "mensaje": "Protocolo de sigilo activo: Ricardo Anuar no sospecha nada. Desbloquea tu acceso y sé puntual."
     },
     {
       "id": "agente5",
@@ -54,7 +54,7 @@ window.INVITATION_CONFIG = {
       "heroe": "widow",
       "rango": "OPERACIÓN SIGILO",
       "codigo": "AVG-1210-005",
-      "mensaje": "Transmisión encriptada recibida. Confirma tu identidad para revelar la misión."
+      "mensaje": "Transmisión secreta recibida. Confirma tu pase para conocer las coordenadas de la sorpresa."
     },
     {
       "id": "agente6",
@@ -62,29 +62,29 @@ window.INVITATION_CONFIG = {
       "heroe": "hawkeye",
       "rango": "FRANCOTIRADOR ÉLITE",
       "codigo": "AVG-1210-006",
-      "mensaje": "Objetivo fijado para el 10 de diciembre. Confirma asistencia para abrir el cuartel."
+      "mensaje": "Objetivo 10 de diciembre: máxima puntualidad para la gran sorpresa. Confirma para abrir el expediente."
     }
   ],
   "itinerario": [
     {
-      "hora": "18:00",
-      "titulo": "Registro en Base S.H.I.E.L.D.",
-      "descripcion": "Bienvenida de reclutas, entrega de distintivo y música ambiental épica."
+      "hora": "Llegada",
+      "titulo": "Infiltración Silenciosa (¡Puntualidad Total!)",
+      "descripcion": "Todos los agentes llegan a tiempo antes que Ricardo Anuar. Cero ruido en la entrada."
     },
     {
-      "hora": "18:45",
-      "titulo": "Desafío del Escuadrón",
-      "descripcion": "Dinámicas temáticas, fotos en zona Stark y convivencia."
+      "hora": "Previa",
+      "titulo": "Posición Táctica del Escuadrón",
+      "descripcion": "Entrega de distintivo, ubicación en zona Stark y preparación para la señal."
     },
     {
-      "hora": "20:00",
-      "titulo": "Momento Estelar",
-      "descripcion": "Celebración principal junto a Anuar y brindis del equipo."
+      "hora": "¡Ya!",
+      "titulo": "¡Momento Sorpresa!",
+      "descripcion": "Llega Ricardo Anuar y todo el escuadrón activa la celebración épica."
     },
     {
-      "hora": "21:30",
-      "titulo": "Protocolo Fiesta Final",
-      "descripcion": "Música, convivencia libre y cierre de misión."
+      "hora": "Festejo",
+      "titulo": "Misión Fiesta Final",
+      "descripcion": "Dinámicas de equipo, pastel, botana y convivencia heroica."
     }
   ]
 };

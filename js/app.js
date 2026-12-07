@@ -762,7 +762,7 @@
     if (breachEmblem) breachEmblem.innerHTML = selectedHero.svg;
     if (breachTitle) breachTitle.textContent = `¡BIENVENIDO, ${displayName}!`;
     if (breachSub) {
-      breachSub.textContent = `Desbloqueando expediente de ${cfg.protagonista || "Anuar"} • 10 de Diciembre`;
+      breachSub.textContent = `Desencriptando fiesta sorpresa de ${cfg.protagonista || "Ricardo Anuar"} • ¡Guarda el secreto!`;
     }
 
     const waitBase = reduceMotion ? 180 : 420;
@@ -796,10 +796,11 @@
     const count = document.getElementById("guest-count")?.value || "1";
     const note = (document.getElementById("guest-note")?.value || "").trim();
     const lines = [
-      `¡Hola! Confirmo asistencia a la misión de ${cfg.protagonista || "Anuar"} el 10 de diciembre 🛡️⚡`,
+      `¡Hola! Confirmo asistencia a la FIESTA SORPRESA de ${cfg.protagonista || "Ricardo Anuar"} el jueves 10 de diciembre 🤫🛡️⚡`,
       `• Agente: ${name}`,
       `• Vengador: ${selectedHero.label} (${agentRank})`,
-      `• Lugares: ${count}`
+      `• Lugares: ${count}`,
+      `• Compromiso: ¡Llegaré súper puntual y guardaré el secreto!`
     ];
     if (note) lines.push(`• Mensaje: "${note}"`);
     return lines.join("\n");
@@ -820,9 +821,9 @@
     const { start, end } = getEventDates();
     const params = new URLSearchParams({
       action: "TEMPLATE",
-      text: `${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Anuar"}`,
+      text: `Misión Sorpresa — ${cfg.protagonista || "Ricardo Anuar"}`,
       dates: `${formatUtcCalendarStamp(start)}/${formatUtcCalendarStamp(end)}`,
-      details: cfg.subtitulo || "Misión especial temática Avengers el 10 de diciembre.",
+      details: cfg.subtitulo || "Fiesta sorpresa temática Avengers el 10 de diciembre. ¡Total puntualidad!",
       location: `${cfg.lugarNombre || ""} ${cfg.direccion || ""}`.trim()
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -911,7 +912,7 @@
 
     ctx.fillStyle = "#f5c451";
     ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText((cfg.protagonista || "Anuar").slice(0, 18), 64, 460);
+    ctx.fillText((cfg.protagonista || "Ricardo Anuar").slice(0, 18), 64, 460);
     ctx.fillStyle = "#ffffff";
     ctx.fillText((cfg.horaTexto || "10 Dic").slice(0, 18), 380, 460);
     ctx.fillStyle = "#34d399";
