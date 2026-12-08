@@ -6,49 +6,49 @@
       id: "iron",
       label: "Iron Tech",
       shortLabel: "Iron",
-      accent: "#ef4444",
-      secondary: "#f5c451",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f5c451" stroke-width="2"/><polygon points="16,8 23,21 9,21" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.22)"/><circle cx="16" cy="16" r="3" fill="#38bdf8"/></svg>`
+      accent: "#dc2626",
+      secondary: "#d97706",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f59e0b" stroke-width="2.2"/><polygon points="16,8 23,21 9,21" stroke="#0284c7" stroke-width="2" fill="rgba(14,165,233,0.22)"/><circle cx="16" cy="16" r="3" fill="#0ea5e9"/></svg>`
     },
     {
       id: "cap",
       label: "Capitán Escudo",
       shortLabel: "Cap",
-      accent: "#3b82f6",
-      secondary: "#ef4444",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#ef4444" stroke-width="3"/><circle cx="16" cy="16" r="7.5" stroke="#e2e8f0" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="#3b82f6"/><path d="M16 12.5L17 15h2.6l-2.1 1.5.8 2.5-2.3-1.6-2.3 1.6.8-2.5-2.1-1.5H15z" fill="#fff"/></svg>`
+      accent: "#2563eb",
+      secondary: "#dc2626",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#dc2626" stroke-width="3"/><circle cx="16" cy="16" r="7.5" stroke="#94a3b8" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#2563eb"/><path d="M16 12.5L17 15h2.6l-2.1 1.5.8 2.5-2.3-1.6-2.3 1.6.8-2.5-2.1-1.5H15z" fill="#ffffff"/></svg>`
     },
     {
       id: "thor",
       label: "Dios del Trueno",
       shortLabel: "Thor",
-      accent: "#38bdf8",
-      secondary: "#a855f7",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="8" width="18" height="10" rx="2.5" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.18)"/><path d="M16 18v9" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/><path d="M12 13h8" stroke="#bae6fd" stroke-width="1.6"/></svg>`
+      accent: "#0284c7",
+      secondary: "#7c3aed",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="8" width="18" height="10" rx="2.5" stroke="#0284c7" stroke-width="2" fill="rgba(14,165,233,0.22)"/><path d="M16 18v9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M12 13h8" stroke="#38bdf8" stroke-width="1.8"/></svg>`
     },
     {
       id: "hulk",
       label: "Fuerza Gamma",
       shortLabel: "Hulk",
-      accent: "#22c55e",
-      secondary: "#86efac",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 13c0-3 2.5-5 7-5s7 2 7 5v5c0 3.5-3 6-7 6s-7-2.5-7-6v-5z" stroke="#22c55e" stroke-width="2.2" fill="rgba(34,197,94,0.18)"/><path d="M13 13v3M16 12v4M19 13v3" stroke="#86efac" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      accent: "#16a34a",
+      secondary: "#15803d",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 13c0-3 2.5-5 7-5s7 2 7 5v5c0 3.5-3 6-7 6s-7-2.5-7-6v-5z" stroke="#16a34a" stroke-width="2.2" fill="rgba(22,163,74,0.2)"/><path d="M13 13v3M16 12v4M19 13v3" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"/></svg>`
     },
     {
       id: "widow",
       label: "Agente Sigilo",
       shortLabel: "Widow",
-      accent: "#f43f5e",
-      secondary: "#fb7185",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f43f5e" stroke-width="2"/><path d="M11 9h10l-4 7 4 7H11l4-7-4-7z" fill="rgba(244,63,94,0.32)" stroke="#fb7185" stroke-width="1.6"/></svg>`
+      accent: "#e11d48",
+      secondary: "#be123c",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#e11d48" stroke-width="2.2"/><path d="M11 9h10l-4 7 4 7H11l4-7-4-7z" fill="rgba(225,29,72,0.28)" stroke="#f43f5e" stroke-width="1.6"/></svg>`
     },
     {
       id: "hawkeye",
       label: "Arquero Táctico",
       shortLabel: "Hawk",
-      accent: "#a855f7",
-      secondary: "#c084fc",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 22C10 12 14 8 22 9" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22L23 8M18 8h5v5" stroke="#f5c451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      accent: "#7c3aed",
+      secondary: "#d97706",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 22C10 12 14 8 22 9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22L23 8M18 8h5v5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     }
   ];
 
@@ -572,15 +572,21 @@
     let pointerX = 0;
     let pointerY = 0;
 
-    const stars = Array.from({ length: 85 }, () => {
+    const dayPalette = [
+      "rgba(37, 99, 235, 0.32)",
+      "rgba(220, 38, 38, 0.26)",
+      "rgba(245, 158, 11, 0.34)",
+      "rgba(2, 132, 199, 0.28)"
+    ];
+    const stars = Array.from({ length: 75 }, (_, idx) => {
       const depth = Math.random() * 0.8 + 0.25;
       return {
         x: Math.random(),
         y: Math.random(),
         depth,
-        r: depth * 2.1,
-        vy: -(depth * 0.00048 + 0.0001),
-        color: Math.random() > 0.7 ? "rgba(245, 196, 81, 0.72)" : "rgba(56, 189, 248, 0.62)"
+        r: depth * 2.4 + 0.6,
+        vy: -(depth * 0.00044 + 0.0001),
+        color: dayPalette[idx % dayPalette.length]
       };
     });
 
@@ -602,8 +608,8 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          size: Math.random() * 3.2 + 1.5,
-          color: i % 3 === 0 ? "#f5c451" : i % 3 === 1 ? accentColor : "#38bdf8"
+          size: Math.random() * 3.4 + 1.6,
+          color: i % 3 === 0 ? "#f59e0b" : i % 3 === 1 ? accentColor : "#0ea5e9"
         });
       }
     }
@@ -864,16 +870,16 @@
     if (!ctx) return;
 
     const grad = ctx.createLinearGradient(0, 0, 960, 540);
-    grad.addColorStop(0, "#0b142c");
-    grad.addColorStop(1, "#050812");
+    grad.addColorStop(0, "#ffffff");
+    grad.addColorStop(1, "#e0ecff");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 960, 540);
 
     ctx.strokeStyle = selectedHero.accent;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 6;
     ctx.strokeRect(24, 24, 912, 492);
 
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#475569";
     ctx.font = "bold 20px Segoe UI, sans-serif";
     ctx.fillText("S.H.I.E.L.D. // AVENGERS PASS", 64, 82);
 
@@ -883,39 +889,39 @@
     ctx.fillText(code, 896, 82);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = selectedHero.secondary;
+    ctx.fillStyle = selectedHero.accent;
     ctx.font = "bold 24px Segoe UI, sans-serif";
     ctx.fillText(`${selectedHero.label.toUpperCase()} • ${agentRank.toUpperCase()}`, 64, 178);
 
     const guestName = document.getElementById("pass-guest-name")?.textContent || "AGENTE INVITADO";
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#0f172a";
     ctx.font = "bold 52px Segoe UI, sans-serif";
     ctx.fillText(guestName.slice(0, 22), 64, 248);
 
     const countText = document.getElementById("pass-guests-count")?.textContent || "1 lugar";
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#334155";
     ctx.font = "26px Segoe UI, sans-serif";
     ctx.fillText(`${countText}  •  10 DE DICIEMBRE DE 2026`, 64, 304);
 
-    ctx.strokeStyle = "rgba(148,163,184,0.35)";
+    ctx.strokeStyle = "rgba(100,116,139,0.35)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(64, 372);
     ctx.lineTo(896, 372);
     ctx.stroke();
 
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#64748b";
     ctx.font = "18px Segoe UI, sans-serif";
     ctx.fillText("MISIÓN", 64, 420);
     ctx.fillText("HORA", 380, 420);
     ctx.fillText("ESTADO", 680, 420);
 
-    ctx.fillStyle = "#f5c451";
+    ctx.fillStyle = "#2563eb";
     ctx.font = "bold 24px Segoe UI, sans-serif";
     ctx.fillText((cfg.protagonista || "Ricardo Anuar").slice(0, 18), 64, 460);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#0f172a";
     ctx.fillText((cfg.horaTexto || "10 Dic").slice(0, 18), 380, 460);
-    ctx.fillStyle = "#34d399";
+    ctx.fillStyle = "#16a34a";
     ctx.fillText("CONFIRMADO ✓", 680, 460);
 
     const link = document.createElement("a");
