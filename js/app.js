@@ -459,12 +459,17 @@
       if (cfg[key]) el.textContent = cfg[key];
     });
 
-    const mapsBtn = document.getElementById("btn-maps");
-    if (mapsBtn && cfg.mapsUrl && cfg.mapsUrl.trim()) {
-      mapsBtn.href = cfg.mapsUrl.trim();
-      mapsBtn.target = "_blank";
-      mapsBtn.rel = "noopener noreferrer";
-      mapsBtn.textContent = "Abrir en Google Maps";
+    [document.getElementById("btn-maps"), document.getElementById("btn-maps-panel")].forEach((btn) => {
+      if (btn && cfg.mapsUrl && cfg.mapsUrl.trim()) {
+        btn.href = cfg.mapsUrl.trim();
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      }
+    });
+
+    const mapIframe = document.getElementById("map-embed-frame");
+    if (mapIframe && cfg.mapsEmbedUrl && cfg.mapsEmbedUrl.startsWith("https://www.google.com/maps/embed")) {
+      mapIframe.src = cfg.mapsEmbedUrl;
     }
 
     const gcalBtn = document.getElementById("btn-google-cal");
@@ -991,6 +996,7 @@
     delete cfg.lugarNombre;
     delete cfg.direccion;
     delete cfg.mapsUrl;
+    delete cfg.mapsEmbedUrl;
     delete cfg.whatsappNumero;
     delete cfg.itinerario;
 

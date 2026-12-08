@@ -1228,6 +1228,50 @@ footer,
   font-weight: 500;
 }
 
+.map-panel {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
+  box-shadow: var(--shadow-glow);
+  display: grid;
+  gap: 1rem;
+}
+
+.map-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.map-panel-head h3 {
+  margin: 0.2rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text-main);
+}
+
+.map-frame-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
+  background: #e2e8f0;
+  aspect-ratio: 16 / 9;
+  min-height: 290px;
+}
+
+.map-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  border: 0;
+}
+
 /* TIMELINE / MISIONES */
 .timeline {
   list-style: none;
