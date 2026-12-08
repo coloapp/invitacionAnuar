@@ -79,7 +79,7 @@
           <div class="entry-controls depth-1" id="entry-controls">
             <div class="entry-callsign-wrap">
               <label for="entry-name-input">Escribe tu nombre</label>
-              <input type="text" id="entry-name-input" placeholder="Ej. Mateo, Sofía, Santi..." maxlength="30" autocomplete="name" />
+              <input type="text" id="entry-name-input" placeholder="Ej. Chicharito, Camila, Santi..." maxlength="30" autocomplete="name" />
               <span class="entry-input-hint" id="entry-input-hint" role="alert"></span>
             </div>
 
@@ -150,7 +150,7 @@
           <a href="#escuadron">Héroes</a>
           <a href="#detalles">Dónde y Cuándo</a>
           <a href="#itinerario">Plan</a>
-          <a href="#rsvp" class="nav-cta">Mi Pase</a>
+          <a href="#pase" class="nav-cta">Mi Pase</a>
         </nav>
 
         <div class="header-tools">
@@ -200,8 +200,8 @@
             </div>
 
             <div class="hero-actions">
-              <a href="#rsvp" class="btn btn-primary">
-                <span>Guardar mi pase / Confirmar</span>
+              <a href="#pase" class="btn btn-primary">
+                <span>Descargar mi pase de recuerdo</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#detalles" class="btn btn-ghost">Ver dirección y mapa</a>
@@ -381,13 +381,13 @@
         </div>
       </section>
 
-      <!-- PASE FINAL Y CONFIRMACIÓN -->
-      <section id="rsvp" class="section-block">
+      <!-- PASE DE RECUERDO PNG -->
+      <section id="pase" class="section-block">
         <div class="container">
           <div class="section-head reveal-3d">
-            <span class="eyebrow">TU CREDENCIAL OFICIAL</span>
-            <h2>Descarga tu Pase o Confirma por WhatsApp</h2>
-            <p>Guarda tu tarjeta personalizada en el celular o avisa que ya estás listo.</p>
+            <span class="eyebrow">PASE DE RECUERDO // SORPRESA</span>
+            <h2>Descarga tu Pase de Recuerdo</h2>
+            <p>Guarda tu tarjeta como imagen PNG y muéstrasela a Ricardo Anuar el día de la fiesta como sorpresa.</p>
           </div>
 
           <div class="rsvp-layout">
@@ -402,7 +402,7 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="guest-name">2. Tu nombre</label>
-                  <input type="text" id="guest-name" name="guestName" placeholder="Ej. Mateo" maxlength="30" required />
+                  <input type="text" id="guest-name" name="guestName" placeholder="Ej. Camila" maxlength="30" required />
                 </div>
 
                 <div class="form-group">
@@ -418,16 +418,14 @@
               </div>
 
               <div class="form-group">
-                <label for="guest-note">4. Mensaje de felicitación (opcional)</label>
-                <textarea id="guest-note" name="guestNote" rows="2" maxlength="140" placeholder="¡Ahí estaré súper puntual para la sorpresa!"></textarea>
+                <label for="guest-note">4. Dedicatoria corta para Ricardo Anuar (se imprime en tu pase)</label>
+                <textarea id="guest-note" name="guestNote" rows="2" maxlength="90" placeholder="¡Feliz cumpleaños Ricardo! Aquí está mi pase sorpresa."></textarea>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                  <span>Confirmar por WhatsApp</span>
+                <button type="submit" id="btn-download-pass" class="btn btn-primary">
+                  <span>📸 Descargar Pase de Recuerdo (PNG)</span>
                 </button>
-                <button type="button" id="btn-copy-rsvp" class="btn btn-ghost">Copiar mensaje</button>
-                <button type="button" id="btn-download-pass" class="btn btn-ghost">Guardar pase PNG</button>
               </div>
 
               <p class="form-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
@@ -438,14 +436,14 @@
                 <div class="pass-spotlight" aria-hidden="true"></div>
                 <div class="pass-foil" aria-hidden="true"></div>
                 <div class="pass-top">
-                  <span class="pass-org">S.H.I.E.L.D. // AVENGERS PASS</span>
+                  <span class="pass-org">S.H.I.E.L.D. // PASE DE RECUERDO</span>
                   <span class="pass-clearance" id="pass-code">AVG-1210-665</span>
                 </div>
 
                 <div class="pass-body">
                   <div class="pass-avatar" id="pass-avatar" aria-hidden="true"></div>
                   <div class="pass-info">
-                    <span class="pass-role" id="pass-hero-name">IRON TECH</span>
+                    <span class="pass-role" id="pass-hero-name">IRON MAN</span>
                     <h3 class="pass-guest" id="pass-guest-name">AGENTE INVITADO</h3>
                     <p class="pass-meta">
                       <span id="pass-guests-count">1 lugar reservado</span> • <span>10 DIC 2026</span>
@@ -453,11 +451,13 @@
                   </div>
                 </div>
 
+                <p class="pass-dedication" id="pass-dedication" hidden></p>
+
                 <div class="pass-divider"></div>
 
                 <div class="pass-footer">
                   <div>
-                    <span class="pass-label">MISIÓN</span>
+                    <span class="pass-label">SORPRESA PARA</span>
                     <strong data-bind="protagonista">Ricardo Anuar</strong>
                   </div>
                   <div>
@@ -466,10 +466,11 @@
                   </div>
                   <div>
                     <span class="pass-label">ESTADO</span>
-                    <strong class="status-ready" id="pass-status">CONFIRMADO ✓</strong>
+                    <strong class="status-ready" id="pass-status">¡LISTO PARA SORPRESA! ✓</strong>
                   </div>
                 </div>
               </article>
+              <p class="pass-souvenir-note">🎁 Descarga este pase en PNG y muéstraselo a Ricardo Anuar el 10 de diciembre.</p>
             </div>
           </div>
         </div>

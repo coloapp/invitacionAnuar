@@ -448,6 +448,18 @@
     }
     const codeEl = document.getElementById("pass-code");
     if (codeEl) codeEl.textContent = code;
+
+    const noteVal = (document.getElementById("guest-note")?.value || "").trim();
+    const dedEl = document.getElementById("pass-dedication");
+    if (dedEl) {
+      if (noteVal) {
+        dedEl.textContent = `"${noteVal}"`;
+        dedEl.hidden = false;
+      } else {
+        dedEl.textContent = "";
+        dedEl.hidden = true;
+      }
+    }
   }
 
   /* =========================================================
@@ -845,22 +857,8 @@
   }
 
   /* =========================================================
-     CALENDARIO, WHATSAPP Y DESCARGA DE PASE PNG
+     CALENDARIO Y DESCARGA DE PASE DE RECUERDO PNG
      ========================================================= */
-  function buildRsvpMessage() {
-    const name = (document.getElementById("guest-name")?.value || agentName || "").trim() || "Un invitado";
-    const count = document.getElementById("guest-count")?.value || "1";
-    const note = (document.getElementById("guest-note")?.value || "").trim();
-    const lines = [
-      `¡Hola! Confirmo asistencia a la FIESTA SORPRESA de ${cfg.protagonista || "Ricardo Anuar"} el jueves 10 de diciembre 🤫🦸⚡`,
-      `• Nombre: ${name}`,
-      `• Superhéroe: ${selectedHero.label}`,
-      `• Lugares: ${count}`,
-      `• ¡Llegaré puntual a las 2:00 PM y guardaré el secreto!`
-    ];
-    if (note) lines.push(`• Mensaje: "${note}"`);
-    return lines.join("\n");
-  }
 
   function formatUtcCalendarStamp(date) {
     return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -915,67 +913,115 @@
   function downloadPassPng() {
     const canvas = document.createElement("canvas");
     canvas.width = 960;
-    canvas.height = 540;
+    canvas.height = 560;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const grad = ctx.createLinearGradient(0, 0, 960, 540);
+    const grad = ctx.createLinearGradient(0, 0, 960, 560);
     grad.addColorStop(0, "#ffffff");
     grad.addColorStop(1, "#e0ecff");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 960, 540);
+    ctx.fillRect(0, 0, 960, 560);
 
+    // Barra superior de color del héroe y marco exterior
+    ctx.fillStyle = selectedHero.accent;
+    ctx.fillRect(24, 24, 912, 12);
     ctx.strokeStyle = selectedHero.accent;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(24, 24, 912, 492);
+    ctx.lineWidth = 5;
+    ctx.strokeRect(24, 24, 912, 512);
 
     ctx.fillStyle = "#475569";
     ctx.font = "bold 20px Segoe UI, sans-serif";
-    ctx.fillText("S.H.I.E.L.D. // AVENGERS PASS", 64, 82);
+    ctx.fillText("S.H.I.E.L.D. // PASE DE RECUERDO • FIESTA SORPRESA", 60, 82);
 
     const code = document.getElementById("pass-code")?.textContent || "AVG-1210";
     ctx.fillStyle = selectedHero.accent;
     ctx.textAlign = "right";
-    ctx.fillText(code, 896, 82);
+    ctx.fillText(code, 900, 82);
 
+    // Medallón de emblema del héroe
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(60, 122, 118, 118, 24);
+    } else {
+      ctx.rect(60, 122, 118, 118);
+    }
+    ctx.fill();
+    ctx.strokeStyle = selectedHero.accent;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(119, 181, 36, 0, Math.PI * 2);
+    ctx.strokeStyle = selectedHero.secondary;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 24px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(selectedHero.shortLabel.toUpperCase().slice(0, 6), 119, 189);
+
+    // Datos del invitado y héroe
     ctx.textAlign = "left";
     ctx.fillStyle = selectedHero.accent;
-    ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText(`${selectedHero.label.toUpperCase()} • ${selectedHero.power.toUpperCase()}`, 64, 178);
+    ctx.font = "bold 22px Segoe UI, sans-serif";
+    ctx.fillText(`${selectedHero.label.toUpperCase()} • ${selectedHero.power.toUpperCase()}`, 204, 152);
 
     const guestName = document.getElementById("pass-guest-name")?.textContent || "AGENTE INVITADO";
     ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 52px Segoe UI, sans-serif";
-    ctx.fillText(guestName.slice(0, 22), 64, 248);
+    ctx.font = "bold 46px Segoe UI, sans-serif";
+    ctx.fillText(guestName.slice(0, 20), 204, 208);
 
     const countText = document.getElementById("pass-guests-count")?.textContent || "1 lugar";
     ctx.fillStyle = "#334155";
-    ctx.font = "26px Segoe UI, sans-serif";
-    ctx.fillText(`${countText}  •  10 DE DICIEMBRE DE 2026`, 64, 304);
+    ctx.font = "22px Segoe UI, sans-serif";
+    ctx.fillText(`${countText}  •  JUEVES 10 DE DICIEMBRE, 2026`, 204, 248);
+
+    const noteVal = (document.getElementById("guest-note")?.value || "").trim();
+    if (noteVal) {
+      ctx.fillStyle = "#f1f5ff";
+      ctx.fillRect(60, 274, 840, 56);
+      ctx.fillStyle = selectedHero.accent;
+      ctx.fillRect(60, 274, 6, 56);
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "italic 20px Segoe UI, sans-serif";
+      ctx.fillText(`"${noteVal.slice(0, 66)}"`, 82, 309);
+    }
 
     ctx.strokeStyle = "rgba(100,116,139,0.35)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(64, 372);
-    ctx.lineTo(896, 372);
+    ctx.moveTo(60, 358);
+    ctx.lineTo(900, 358);
     ctx.stroke();
 
     ctx.fillStyle = "#64748b";
-    ctx.font = "18px Segoe UI, sans-serif";
-    ctx.fillText("MISIÓN", 64, 420);
-    ctx.fillText("HORA", 380, 420);
-    ctx.fillText("ESTADO", 680, 420);
+    ctx.font = "17px Segoe UI, sans-serif";
+    ctx.fillText("SORPRESA PARA", 60, 398);
+    ctx.fillText("HORA", 390, 398);
+    ctx.fillText("ESTADO", 670, 398);
 
     ctx.fillStyle = "#2563eb";
     ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText((cfg.protagonista || "Ricardo Anuar").slice(0, 18), 64, 460);
+    ctx.fillText((cfg.protagonista || "Ricardo Anuar").slice(0, 18), 60, 434);
     ctx.fillStyle = "#0f172a";
-    ctx.fillText((cfg.horaCorta || "2:00 PM").slice(0, 18), 380, 460);
+    ctx.fillText((cfg.horaCorta || "2:00 PM").slice(0, 18), 390, 434);
     ctx.fillStyle = "#16a34a";
-    ctx.fillText("CONFIRMADO ✓", 680, 460);
+    ctx.fillText("¡LISTO PARA SORPRESA! ✓", 670, 434);
+
+    // Franja inferior de recuerdo sorpresa
+    ctx.fillStyle = "#eff6ff";
+    ctx.fillRect(60, 464, 840, 44);
+    ctx.fillStyle = "#1d4ed8";
+    ctx.font = "bold 19px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("★  MUESTRA ESTE PASE DE RECUERDO A RICARDO ANUAR COMO SORPRESA  ★", 480, 493);
 
     const link = document.createElement("a");
-    link.download = `pase-avengers-${guestName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+    link.download = `pase-recuerdo-${guestName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
@@ -997,7 +1043,6 @@
     delete cfg.direccion;
     delete cfg.mapsUrl;
     delete cfg.mapsEmbedUrl;
-    delete cfg.whatsappNumero;
     delete cfg.itinerario;
 
     const gate = document.getElementById("mission-gate");
@@ -1054,6 +1099,7 @@
     });
 
     document.getElementById("guest-count")?.addEventListener("change", syncAllCards);
+    document.getElementById("guest-note")?.addEventListener("input", syncAllCards);
 
     document.getElementById("btn-confirm-mission")?.addEventListener("click", () => {
       launchConfirmationSequence(cosmic);
@@ -1079,42 +1125,29 @@
     });
 
     document.getElementById("btn-download-ics")?.addEventListener("click", downloadIcs);
-    document.getElementById("btn-download-pass")?.addEventListener("click", () => {
-      playHudTone(820, 0.09);
-      downloadPassPng();
-    });
-
     const feedback = document.getElementById("rsvp-feedback");
-    document.getElementById("btn-copy-rsvp")?.addEventListener("click", async () => {
-      const msg = buildRsvpMessage();
-      try {
-        await navigator.clipboard.writeText(msg);
-        if (feedback) feedback.textContent = "¡Mensaje copiado! Ya puedes pegarlo en WhatsApp.";
-      } catch {
-        if (feedback) feedback.textContent = "Listo para compartir.";
-      }
-    });
-
     document.getElementById("rsvp-form")?.addEventListener("submit", (event) => {
       event.preventDefault();
       const nameInput = document.getElementById("guest-name");
       if (!nameInput.value.trim()) {
         nameInput.focus();
-        if (feedback) feedback.textContent = "Escribe tu nombre para enviar tu pase.";
+        if (feedback) feedback.textContent = "Escribe tu nombre para generar tu pase de recuerdo.";
         return;
       }
 
       playHudTone(780, 0.12);
       const statusEl = document.getElementById("pass-status");
-      if (statusEl) statusEl.textContent = "CONFIRMADO ✓";
+      if (statusEl) statusEl.textContent = "RECUERDO LISTO ✓";
 
-      const msg = buildRsvpMessage();
-      const digits = (cfg.whatsappNumero || "").replace(/\D/g, "");
-      const waUrl = digits
-        ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (feedback) feedback.textContent = "¡Listo! Abriendo WhatsApp con tu pase.";
+      downloadPassPng();
+      const passCard = document.getElementById("shield-pass");
+      if (passCard) {
+        const rect = passCard.getBoundingClientRect();
+        cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, selectedHero.accent, 45);
+      }
+      if (feedback) {
+        feedback.textContent = "¡Pase de recuerdo PNG descargado! Muéstraselo a Ricardo Anuar en la fiesta sorpresa.";
+      }
     });
   }
 

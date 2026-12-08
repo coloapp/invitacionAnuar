@@ -6,7 +6,7 @@ Invitación web lista para producción y **GitHub Pages**, diseñada para niños
 
 1. Todos reciben el mismo enlace general.
 2. En la pantalla inicial escriben su nombre, eligen su superhéroe favorito y pulsan **CONFIRMAR Y ENTRAR A LA INVITACIÓN**.
-3. Al confirmar, se activa la animación de desbloqueo y acceden a los datos de la fiesta sorpresa (jueves 10 de diciembre, 2:00 PM en Prolongación Paseo 109, El Cerrito, Colotlán, Jalisco), escuadrón completo, descarga de pase en PNG y envío por WhatsApp.
+3. Al confirmar, se activa la animación de desbloqueo y acceden a los datos de la fiesta sorpresa (jueves 10 de diciembre, 2:00 PM en Prolongación Paseo 109, El Cerrito, Colotlán, Jalisco), escuadrón completo y descarga de su pase de recuerdo en PNG para mostrarlo a Ricardo Anuar.
 
 ## Previsualización local con Hot-Reload
 
