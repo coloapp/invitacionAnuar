@@ -4,50 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#eff6ff" />
-  <title>Pase S.H.I.E.L.D. • Operación Secreta 10 de Diciembre</title>
-  <meta name="description" content="Transmisión clasificada Nivel 7 para el jueves 10 de diciembre. Abre tu tarjeta S.H.I.E.L.D. y guarda el secreto." />
-  <meta property="og:title" content="Misión Secreta // Pase S.H.I.E.L.D. • 10 de Diciembre" />
-  <meta property="og:description" content="Transmisión clasificada. Toca tu tarjeta para confirmar la misión y revelar las instrucciones secretas." />
+  <title>Pase S.H.I.E.L.D. • Misión 10 de Diciembre</title>
+  <meta name="description" content="Transmisión secreta para el jueves 10 de diciembre. Abre tu pase de superhéroe, escribe tu nombre y descubre la sorpresa." />
+  <meta property="og:title" content="Pase S.H.I.E.L.D. // Misión Secreta 10 de Diciembre" />
+  <meta property="og:description" content="¡Te espera una misión secreta este 10 de diciembre! Escribe tu nombre, elige tu superhéroe y confirma." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="is-locked">
-  <!-- Fondo 3D interactivo de partículas, estrellas y ondas de impacto -->
+  <!-- Fondo animado de partículas de superhéroes -->
   <canvas id="cosmic-bg" aria-hidden="true"></canvas>
 
-  <!-- Rejilla de perspectiva 3D tipo mesa táctica Stark / Call of Duty -->
+  <!-- Escena de perspectiva 3D clara y tecnológica -->
   <div class="hud-perspective-scene" aria-hidden="true">
     <div class="hud-floor-grid"></div>
     <div class="hud-horizon-glow"></div>
     <div class="tactical-reticle">
       <span class="reticle-ring"></span>
       <span class="reticle-ring inner"></span>
-      <span class="reticle-crosshair"></span>
     </div>
   </div>
-  <div class="hud-scanlines" aria-hidden="true"></div>
+
+  <!-- Superhéroes flotantes animados en el entorno -->
+  <div class="floating-heroes-layer" id="floating-heroes" aria-hidden="true"></div>
 
   <!-- =========================================================
-       FASE 1: PUERTA DE ENTRADA TÁCTICA (TARJETA 3D PERSONALIZADA)
+       FASE 1: PUERTA DE ENTRADA (TARJETA S.H.I.E.L.D. + 10 HÉROES)
        ========================================================= -->
-  <section id="mission-gate" class="mission-gate" aria-label="Acceso de Agente S.H.I.E.L.D.">
+  <section id="mission-gate" class="mission-gate" aria-label="Acceso de Superhéroe">
     <div class="gate-shell">
       <div class="gate-telemetry">
         <span class="telemetry-pill telemetry-secret">
           <span class="pulse-indicator" aria-hidden="true"></span>
           <span>MISIÓN SECRETA // ¡PUNTUALIDAD TOTAL!</span>
         </span>
-        <span class="telemetry-audio-hint">🔊 Audio cinematográfico al confirmar</span>
       </div>
 
       <div class="gate-stage" id="gate-stage">
         <div class="gate-shockwave" id="gate-shockwave" aria-hidden="true"></div>
 
-        <!-- TARJETA PRINCIPAL HOLOGRÁFICA 3D (Basada en la imagen de S.H.I.E.L.D. Pass) -->
+        <!-- TARJETA PRINCIPAL HOLOGRÁFICA 3D -->
         <article class="shield-pass entry-pass tilt-3d" id="entry-card" data-tilt>
           <div class="pass-spotlight" aria-hidden="true"></div>
           <div class="pass-foil" aria-hidden="true"></div>
@@ -58,32 +58,33 @@
 
           <div class="pass-top depth-1">
             <span class="pass-org">S.H.I.E.L.D. // AVENGERS PASS</span>
-            <span class="pass-clearance" id="entry-code">AVG-1210-001</span>
+            <span class="pass-clearance" id="entry-code">AVG-1210-665</span>
           </div>
 
           <div class="pass-body depth-2">
             <div class="pass-avatar depth-3" id="entry-avatar" aria-hidden="true"></div>
             <div class="pass-info">
-              <span class="pass-role" id="entry-hero-rank">DIOS DEL TRUENO • OPERADOR</span>
+              <span class="pass-role" id="entry-hero-rank">IRON TECH</span>
               <h1 class="pass-guest" id="entry-agent-name">AGENTE INVITADO</h1>
               <p class="pass-meta">
-                <span id="entry-meta-tag">Escuadrón Élite</span> • <span>10 DIC 2026</span>
+                <span>Equipo Vengadores</span> • <span>10 DIC 2026</span>
               </p>
             </div>
           </div>
 
           <p class="entry-brief depth-1" id="entry-brief">
-            Misión clasificada: es una fiesta sorpresa y el festejado no sabe nada. Confirma tu pase para desbloquear las instrucciones.
+            ¡Shhh! Es una fiesta sorpresa y Ricardo Anuar no sabe nada. Pon tu nombre, elige tu superhéroe y entra.
           </p>
 
           <div class="entry-controls depth-1" id="entry-controls">
-            <div class="entry-callsign-wrap" id="entry-callsign-wrap">
-              <label for="entry-name-input">Tu nombre clave</label>
-              <input type="text" id="entry-name-input" placeholder="Escribe tu nombre aquí..." maxlength="32" autocomplete="name" />
+            <div class="entry-callsign-wrap">
+              <label for="entry-name-input">Escribe tu nombre</label>
+              <input type="text" id="entry-name-input" placeholder="Ej. Mateo, Sofía, Santi..." maxlength="30" autocomplete="name" />
+              <span class="entry-input-hint" id="entry-input-hint" role="alert"></span>
             </div>
 
-            <div class="entry-hero-strip" id="entry-hero-pills" role="radiogroup" aria-label="Elegir emblema de héroe">
-              <!-- Botones rápidos de héroe generados por JS -->
+            <div class="entry-hero-strip" id="entry-hero-pills" role="radiogroup" aria-label="Elige tu superhéroe">
+              <!-- 10 superhéroes generados por JS -->
             </div>
           </div>
 
@@ -96,36 +97,36 @@
             </div>
             <div>
               <span class="pass-label">HORA</span>
-              <strong data-bind="horaTexto">2:00 PM</strong>
+              <strong data-bind="horaCorta">2:00 PM</strong>
             </div>
             <div>
               <span class="pass-label">ESTADO</span>
-              <strong class="status-pending" id="entry-status">ESPERANDO CONFIRMACIÓN</strong>
+              <strong class="status-pending" id="entry-status">LISTO PARA ENTRAR</strong>
             </div>
           </div>
         </article>
 
-        <!-- BOTÓN DE CONFIRMACIÓN TIPO VIDEOJUEGO -->
+        <!-- BOTÓN DE ENTRADA -->
         <div class="gate-launch-wrap">
           <button type="button" id="btn-confirm-mission" class="btn-tactical-launch">
             <span class="launch-sweep" aria-hidden="true"></span>
             <span class="launch-icon" aria-hidden="true">⚡</span>
             <span class="launch-text">
-              <strong>CONFIRMAR MISIÓN</strong>
-              <small>Desbloquear expediente secreto (¡No revelar la sorpresa!)</small>
+              <strong>CONFIRMAR Y ENTRAR A LA INVITACIÓN</strong>
+              <small>Activa tu pase y descubre dónde y a qué hora será</small>
             </span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- OVERLAY DE DESENCRIPTACIÓN CINEMATOGRÁFICA -->
+    <!-- ANIMACIÓN DE DESBLOQUEO -->
     <div class="breach-overlay" id="breach-overlay" aria-hidden="true">
       <div class="breach-box">
         <div class="breach-emblem" id="breach-emblem"></div>
-        <span class="breach-tag">// PROTOCOLO DE ACCESO INICIADO //</span>
-        <h2 id="breach-title">AGENTE CONFIRMADO</h2>
-        <p id="breach-subtitle">Desencriptando coordenadas de misión...</p>
+        <span class="breach-tag">// PASE DE SUPERHÉROE ACTIVADO //</span>
+        <h2 id="breach-title">¡BIENVENIDO AL EQUIPO!</h2>
+        <p id="breach-subtitle">Abriendo la misión sorpresa de Ricardo Anuar...</p>
         <div class="breach-bar">
           <div class="breach-progress" id="breach-progress"></div>
         </div>
@@ -135,120 +136,121 @@
   </section>
 
   <!-- =========================================================
-       FASE 2: EXPEDIENTE COMPLETO (SE DESBLOQUEA AL CONFIRMAR)
+       FASE 2: INVITACIÓN COMPLETA DESBLOQUEADA
        ========================================================= -->
   <div id="mission-briefing" class="mission-briefing" hidden>
     <header class="hud-header">
       <div class="container header-inner">
         <a href="#inicio" class="brand-lockup" aria-label="Inicio invitación">
           <span class="brand-dot" aria-hidden="true"></span>
-          <span class="brand-text">AGENTE <strong id="hud-agent-badge">INVITADO</strong></span>
+          <span class="brand-text">HÉROE <strong id="hud-agent-badge">INVITADO</strong></span>
         </a>
 
         <nav class="hud-nav" aria-label="Navegación principal">
-          <a href="#detalles">Briefing</a>
-          <a href="#itinerario">Objetivos</a>
+          <a href="#escuadron">Héroes</a>
+          <a href="#detalles">Dónde y Cuándo</a>
+          <a href="#itinerario">Plan</a>
           <a href="#rsvp" class="nav-cta">Mi Pase</a>
         </nav>
 
         <div class="header-tools">
-          <button type="button" id="btn-replay-gate" class="icon-btn" title="Volver a ver la entrada 3D">
+          <button type="button" id="btn-replay-gate" class="icon-btn" title="Volver a la tarjeta de entrada">
             <span aria-hidden="true">↺</span>
-            <span class="sound-label">Entrada</span>
+            <span class="sound-label">Tarjeta</span>
           </button>
-          <button type="button" id="sound-toggle" class="icon-btn" aria-pressed="true" title="Activar o silenciar efectos HUD">
+          <button type="button" id="sound-toggle" class="icon-btn" aria-pressed="true" title="Activar o silenciar sonido">
             <span class="sound-icon" aria-hidden="true">🔊</span>
-            <span class="sound-label">Audio</span>
+            <span class="sound-label">Sonido</span>
           </button>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- HERO -->
+      <!-- HERO PRINCIPAL -->
       <section id="inicio" class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy reveal-3d">
             <div class="mission-pill">
               <span class="pulse-indicator" aria-hidden="true"></span>
-              <span data-bind="badgeTop">INICIATIVA VENGADORES • ACCESO NIVEL 7</span>
+              <span data-bind="badgeTop">FIESTA SORPRESA • OPERACIÓN AVENGERS</span>
             </div>
 
             <div class="agent-welcome-banner">
-              <span>ACCESO CONCEDIDO:</span>
+              <span>¡BIENVENIDO,</span>
               <strong id="briefing-agent-callsign">AGENTE INVITADO</strong>
               <span class="hero-tag-pill" id="briefing-hero-pill">IRON TECH</span>
             </div>
 
-            <h2 class="hero-title" data-bind="titulo">¡Vengadores, reúnanse!</h2>
+            <h2 class="hero-title" data-bind="titulo">¡Misión Sorpresa: Ricardo Anuar!</h2>
 
             <p class="hero-subtitle" data-bind="subtitulo">
-              Estás convocado a la misión especial de Festeja a Ricardo este 10 de diciembre. Tu presencia es indispensable para completar el escuadrón.
+              ¡Shhh! Este jueves 10 de diciembre celebramos a Ricardo Anuar a las 2:00 PM. Él no sabe nada: llega súper puntual para darle la mejor sorpresa.
             </p>
 
             <div class="hero-date-banner">
               <div class="date-chip tilt-3d" data-tilt>
-                <span class="chip-label">FECHA DE DESPLIEGUE</span>
+                <span class="chip-label">CUÁNDO</span>
                 <strong data-bind="fechaTexto">Jueves 10 de Diciembre, 2026</strong>
               </div>
               <div class="date-chip tilt-3d" data-tilt>
-                <span class="chip-label">HORA CLAVE</span>
+                <span class="chip-label">HORA EXACTA</span>
                 <strong data-bind="horaTexto">2:00 PM (¡Puntualidad total!)</strong>
               </div>
             </div>
 
             <div class="hero-actions">
               <a href="#rsvp" class="btn btn-primary">
-                <span>Enviar confirmación / Descargar pase</span>
+                <span>Guardar mi pase / Confirmar</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a href="#detalles" class="btn btn-ghost">Ver coordenadas</a>
+              <a href="#detalles" class="btn btn-ghost">Ver dirección y mapa</a>
             </div>
           </div>
 
-          <!-- REACTOR EMBLEM + COUNTDOWN -->
+          <!-- REACTOR ARC ANIMADO + CUENTA REGRESIVA -->
           <div class="hero-visual reveal-3d">
-            <button type="button" class="reactor-stage" id="reactor-trigger" aria-label="Activar pulso del reactor Arc">
+            <button type="button" class="reactor-stage" id="reactor-trigger" aria-label="Activar energía de superhéroe">
               <svg class="reactor-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6" />
-                    <stop offset="55%" stop-color="#6366f1" stop-opacity="0.2" />
-                    <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+                    <stop offset="55%" stop-color="#2563eb" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
                   </radialGradient>
                   <linearGradient id="metalRing" x1="40" y1="40" x2="280" y2="280" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#38bdf8" />
-                    <stop offset="50%" stop-color="#818cf8" />
-                    <stop offset="100%" stop-color="#f5c451" />
+                    <stop offset="0%" stop-color="#2563eb" />
+                    <stop offset="50%" stop-color="#dc2626" />
+                    <stop offset="100%" stop-color="#f59e0b" />
                   </linearGradient>
                   <linearGradient id="heroA" x1="100" y1="68" x2="225" y2="245" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#fef08a" />
-                    <stop offset="50%" stop-color="#f5c451" />
+                    <stop offset="50%" stop-color="#f59e0b" />
                     <stop offset="100%" stop-color="#d97706" />
                   </linearGradient>
                 </defs>
 
                 <circle cx="160" cy="160" r="150" fill="url(#coreGlow)" />
                 <g class="ring-spin-slow">
-                  <circle cx="160" cy="160" r="136" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 8" />
-                  <circle cx="160" cy="160" r="122" stroke="url(#metalRing)" stroke-width="4" stroke-dasharray="90 14 40 14 110 14" />
+                  <circle cx="160" cy="160" r="136" stroke="#2563eb" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8" />
+                  <circle cx="160" cy="160" r="122" stroke="url(#metalRing)" stroke-width="5" stroke-dasharray="90 14 40 14 110 14" />
                 </g>
                 <g class="ring-spin-reverse">
-                  <circle cx="160" cy="160" r="102" stroke="#f5c451" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="28 16 8 16" />
-                  <circle cx="160" cy="160" r="88" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="6" stroke-dasharray="16 24" />
+                  <circle cx="160" cy="160" r="102" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="28 16 8 16" />
+                  <circle cx="160" cy="160" r="88" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6" stroke-dasharray="16 24" />
                 </g>
-                <circle cx="160" cy="160" r="76" fill="#091124" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5" />
+                <circle cx="160" cy="160" r="76" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2" />
 
                 <path d="M168 82L102 228H129L145 190H184L194 214L214 201L168 82ZM152 167L166 130L178 167H152Z" fill="url(#heroA)" />
                 <path d="M107 177H198L183 193H99L107 177Z" fill="#38bdf8" />
-                <path d="M188 184L214 198L193 212L188 184Z" fill="#e11d48" />
+                <path d="M188 184L214 198L193 212L188 184Z" fill="#dc2626" />
               </svg>
-              <span class="reactor-hint">Toca el núcleo Arc para sobrecarga</span>
+              <span class="reactor-hint">¡Toca el escudo para lanzar chispas!</span>
             </button>
 
             <div class="countdown-panel tilt-3d" data-tilt aria-live="polite">
               <div class="countdown-header">
-                <span>CUENTA REGRESIVA • 10 DE DICIEMBRE</span>
+                <span>FALTA PARA LA FIESTA • 10 DIC</span>
                 <span class="countdown-status" id="countdown-status">ACTIVA</span>
               </div>
               <div class="countdown-grid">
@@ -274,23 +276,37 @@
         </div>
       </section>
 
-      <!-- DETAILS -->
+      <!-- ESCUADRÓN ANIMADO DE SUPERHÉROES -->
+      <section id="escuadron" class="section-block section-alt">
+        <div class="container">
+          <div class="section-head reveal-3d">
+            <span class="eyebrow">ESCUADRÓN COMPLETO</span>
+            <h2>¡Todos los Superhéroes Reunidos!</h2>
+            <p>Toca a tu favorito para cambiar tu insignia y lanzar energía.</p>
+          </div>
+          <div class="squad-showcase reveal-3d" id="squad-showcase">
+            <!-- Generado por JS con los 10 superhéroes -->
+          </div>
+        </div>
+      </section>
+
+      <!-- DETALLES DE LA FIESTA -->
       <section id="detalles" class="section-block">
         <div class="container">
           <div class="section-head reveal-3d">
-            <span class="eyebrow">BRIEFING TÁCTICO // S.H.I.E.L.D.</span>
-            <h2>Coordenadas de la Misión</h2>
-            <p>Datos clasificados desbloqueados para el escuadrón.</p>
+            <span class="eyebrow">COORDENADAS DE LA FIESTA</span>
+            <h2>¿Cuándo y Dónde Será?</h2>
+            <p>Guarda estos datos y recuerda llegar súper puntual.</p>
           </div>
 
           <div class="details-grid">
             <article class="hud-card tilt-3d reveal-3d" data-tilt>
               <div class="card-icon" aria-hidden="true">📅</div>
-              <span class="card-kicker">FECHA OFICIAL</span>
+              <span class="card-kicker">FECHA</span>
               <h3 data-bind="fechaTexto">Jueves 10 de Diciembre, 2026</h3>
-              <p class="card-note">Guarda el día en tu agenda para no perderte el despliegue.</p>
+              <p class="card-note">Agrégalo a tu calendario para no olvidarlo.</p>
               <div class="card-actions">
-                <button type="button" id="btn-download-ics" class="btn-mini">Descargar .ICS</button>
+                <button type="button" id="btn-download-ics" class="btn-mini">Guardar .ICS</button>
                 <a id="btn-google-cal" class="btn-mini btn-mini-outline" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
               </div>
             </article>
@@ -299,81 +315,81 @@
               <div class="card-icon" aria-hidden="true">⏱️</div>
               <span class="card-kicker">HORA DE LLEGADA</span>
               <h3 data-bind="horaTexto">2:00 PM (¡Puntualidad total!)</h3>
-              <p class="card-note">⚠️ Llega estrictamente puntual antes de que llegue Ricardo Anuar.</p>
+              <p class="card-note">⚠️ Llega puntual antes que Ricardo Anuar para darle la sorpresa.</p>
             </article>
 
             <article class="hud-card tilt-3d reveal-3d" data-tilt>
               <div class="card-icon" aria-hidden="true">📍</div>
-              <span class="card-kicker">CUARTEL GENERAL</span>
+              <span class="card-kicker">LUGAR</span>
               <h3 data-bind="lugarNombre">Prolongación Paseo 109, El Cerrito</h3>
               <p class="card-note" data-bind="direccion">Prolongación Paseo 109, El Cerrito, Colotlán, Jalisco</p>
-              <span class="security-expiry-tag">🔒 Se oculta automáticamente el 10 dic, 9:00 PM</span>
+              <span class="security-expiry-tag">🔒 Se oculta el 10 dic a las 9:00 PM</span>
               <div class="card-actions">
                 <a id="btn-maps" class="btn-mini" href="#rsvp">Abrir en Google Maps</a>
               </div>
             </article>
 
             <article class="hud-card tilt-3d reveal-3d" data-tilt>
-              <div class="card-icon" aria-hidden="true">🛡️</div>
-              <span class="card-kicker">EQUIPAMIENTO</span>
-              <h3 data-bind="vestimenta">Temática Avengers o outfit casual heroico</h3>
-              <p class="card-note">Playera de tu héroe, máscara, escudo o estilo táctico.</p>
+              <div class="card-icon" aria-hidden="true">🦸</div>
+              <span class="card-kicker">VESTIMENTA</span>
+              <h3 data-bind="vestimenta">Tu playera, máscara o disfraz de superhéroe favorito</h3>
+              <p class="card-note">¡Ven con la energía de tu personaje favorito!</p>
             </article>
           </div>
 
           <div class="briefing-callout alert-secret reveal-3d">
-            <div class="callout-badge">ALERTA DE SIGILO // SORPRESA</div>
+            <div class="callout-badge">¡REGLA #1: SECRETO!</div>
             <p data-bind="mensajeExtra">
-              ⚠️ CÓDIGO ROJO DE SIGILO: Ricardo Anuar NO sabe de esta fiesta. Llega estrictamente puntual para estar escondidos y listos antes de que él llegue.
+              ⚠️ ¡GUARDA EL SECRETO! Ricardo Anuar no sabe de esta fiesta. Llega puntual antes de las 2:00 PM para estar todos escondidos y listos cuando él entre.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ITINERARY / MISSION OBJECTIVES -->
+      <!-- PLAN / ITINERARIO -->
       <section id="itinerario" class="section-block section-alt">
         <div class="container">
           <div class="section-head reveal-3d">
-            <span class="eyebrow">HOJA DE OBJETIVOS // MODO CAMPAÑA</span>
-            <h2>Objetivos del 10 de Diciembre</h2>
-            <p>Cada fase suma puntos para completar la misión en equipo.</p>
+            <span class="eyebrow">PLAN DE AVENTURA</span>
+            <h2>Misiones del 10 de Diciembre</h2>
+            <p>Así vamos a sorprender y festejar a Ricardo Anuar.</p>
           </div>
 
           <ol class="timeline" id="timeline-list">
-            <!-- Hidratado dinámicamente desde js/config.js -->
+            <!-- Hidratado por JS -->
           </ol>
         </div>
       </section>
 
-      <!-- FINAL RSVP & DOWNLOADABLE PASS -->
+      <!-- PASE FINAL Y CONFIRMACIÓN -->
       <section id="rsvp" class="section-block">
         <div class="container">
           <div class="section-head reveal-3d">
-            <span class="eyebrow">PASE OFICIAL DE DESPLIEGUE</span>
-            <h2>Tu Credencial S.H.I.E.L.D.</h2>
-            <p>Ajusta tus detalles finales, descarga tu pase en imagen o envía confirmación por WhatsApp.</p>
+            <span class="eyebrow">TU CREDENCIAL OFICIAL</span>
+            <h2>Descarga tu Pase o Confirma por WhatsApp</h2>
+            <p>Guarda tu tarjeta personalizada en el celular o avisa que ya estás listo.</p>
           </div>
 
           <div class="rsvp-layout">
             <form id="rsvp-form" class="hud-card rsvp-form reveal-3d" novalidate>
               <div class="form-group">
-                <label>1. Tu héroe asignado</label>
-                <div class="hero-roster" id="hero-roster" role="radiogroup" aria-label="Selector de héroe">
+                <label>1. Cambia o elige tu superhéroe</label>
+                <div class="hero-roster" id="hero-roster" role="radiogroup" aria-label="Selector de superhéroe">
                   <!-- Generado por JS -->
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="guest-name">2. Tu nombre o alias</label>
-                  <input type="text" id="guest-name" name="guestName" placeholder="Ej. Mateo" maxlength="40" required />
+                  <label for="guest-name">2. Tu nombre</label>
+                  <input type="text" id="guest-name" name="guestName" placeholder="Ej. Mateo" maxlength="30" required />
                 </div>
 
                 <div class="form-group">
-                  <label for="guest-count">3. Lugares</label>
+                  <label for="guest-count">3. Asistentes</label>
                   <select id="guest-count" name="guestCount">
-                    <option value="1">1 lugar (Solo el agente)</option>
-                    <option value="2">2 lugares (Con acompañante)</option>
+                    <option value="1">1 lugar</option>
+                    <option value="2">2 lugares</option>
                     <option value="3">3 lugares</option>
                     <option value="4">4 lugares</option>
                     <option value="5+">5+ lugares</option>
@@ -382,13 +398,13 @@
               </div>
 
               <div class="form-group">
-                <label for="guest-note">4. Mensaje para <span data-bind="protagonista">Anuar</span> (opcional)</label>
-                <textarea id="guest-note" name="guestNote" rows="2" maxlength="140" placeholder="¡Listo para la misión!"></textarea>
+                <label for="guest-note">4. Mensaje de felicitación (opcional)</label>
+                <textarea id="guest-note" name="guestNote" rows="2" maxlength="140" placeholder="¡Ahí estaré súper puntual para la sorpresa!"></textarea>
               </div>
 
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">
-                  <span>Enviar por WhatsApp</span>
+                  <span>Confirmar por WhatsApp</span>
                 </button>
                 <button type="button" id="btn-copy-rsvp" class="btn btn-ghost">Copiar mensaje</button>
                 <button type="button" id="btn-download-pass" class="btn btn-ghost">Guardar pase PNG</button>
@@ -403,7 +419,7 @@
                 <div class="pass-foil" aria-hidden="true"></div>
                 <div class="pass-top">
                   <span class="pass-org">S.H.I.E.L.D. // AVENGERS PASS</span>
-                  <span class="pass-clearance" id="pass-code">AVG-1210-001</span>
+                  <span class="pass-clearance" id="pass-code">AVG-1210-665</span>
                 </div>
 
                 <div class="pass-body">
@@ -422,11 +438,11 @@
                 <div class="pass-footer">
                   <div>
                     <span class="pass-label">MISIÓN</span>
-                    <strong data-bind="protagonista">Anuar</strong>
+                    <strong data-bind="protagonista">Ricardo Anuar</strong>
                   </div>
                   <div>
                     <span class="pass-label">HORA</span>
-                    <strong data-bind="horaTexto">2:00 PM</strong>
+                    <strong data-bind="horaCorta">2:00 PM</strong>
                   </div>
                   <div>
                     <span class="pass-label">ESTADO</span>
@@ -442,8 +458,8 @@
 
     <footer class="hud-footer">
       <div class="container footer-inner">
-        <p>Iniciativa 10 de Diciembre • Misión oficial <strong data-bind="protagonista">Anuar</strong></p>
-        <p class="footer-sub">Preparado para GitHub Pages • Temática Avengers</p>
+        <p>Operación Sorpresa 10 de Diciembre • <strong data-bind="protagonista">Ricardo Anuar</strong></p>
+        <p class="footer-sub">¡Guarda el secreto y llega puntual!</p>
       </div>
     </footer>
   </div>
@@ -454,11 +470,11 @@
   <section id="sealed-screen" class="sealed-screen" hidden aria-label="Archivo sellado por seguridad">
     <div class="sealed-card">
       <div class="sealed-icon" aria-hidden="true">🔒</div>
-      <span class="breach-tag">// PROTOCOLO DE AUTODESTRUCCIÓN COMPLETADO //</span>
+      <span class="breach-tag">// MISIÓN FINALIZADA //</span>
       <h1>Archivo Sellado por Seguridad</h1>
       <p>
-        La misión del <strong>10 de diciembre</strong> concluyó a las <strong>9:00 PM</strong>.
-        La dirección, mapa y coordenadas de ubicación fueron eliminados automáticamente de esta invitación.
+        La fiesta sorpresa del <strong>10 de diciembre</strong> concluyó a las <strong>9:00 PM</strong>.
+        La dirección, el mapa y la ubicación han sido eliminados de esta página por seguridad.
       </p>
       <div class="sealed-meta">
         <span>ESTADO: <strong>UBICACIÓN ELIMINADA</strong></span>

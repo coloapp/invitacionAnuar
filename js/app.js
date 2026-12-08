@@ -4,51 +4,93 @@
   const HERO_ROSTER = [
     {
       id: "iron",
-      label: "Iron Tech",
+      label: "Iron Man",
       shortLabel: "Iron",
+      power: "Armadura Stark",
       accent: "#dc2626",
-      secondary: "#d97706",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f59e0b" stroke-width="2.2"/><polygon points="16,8 23,21 9,21" stroke="#0284c7" stroke-width="2" fill="rgba(14,165,233,0.22)"/><circle cx="16" cy="16" r="3" fill="#0ea5e9"/></svg>`
+      secondary: "#f59e0b",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f59e0b" stroke-width="2.2"/><polygon points="16,8 23,21 9,21" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.25)"/><circle cx="16" cy="16" r="3" fill="#38bdf8"/></svg>`
     },
     {
       id: "cap",
-      label: "Capitán Escudo",
+      label: "Capitán América",
       shortLabel: "Cap",
+      power: "Escudo Invencible",
       accent: "#2563eb",
       secondary: "#dc2626",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#dc2626" stroke-width="3"/><circle cx="16" cy="16" r="7.5" stroke="#94a3b8" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#2563eb"/><path d="M16 12.5L17 15h2.6l-2.1 1.5.8 2.5-2.3-1.6-2.3 1.6.8-2.5-2.1-1.5H15z" fill="#ffffff"/></svg>`
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#ef4444" stroke-width="3"/><circle cx="16" cy="16" r="7.5" stroke="#cbd5e1" stroke-width="2.4"/><circle cx="16" cy="16" r="4.5" fill="#2563eb"/><path d="M16 12.5L17 15h2.6l-2.1 1.5.8 2.5-2.3-1.6-2.3 1.6.8-2.5-2.1-1.5H15z" fill="#ffffff"/></svg>`
     },
     {
       id: "thor",
-      label: "Dios del Trueno",
+      label: "Thor",
       shortLabel: "Thor",
+      power: "Poder del Trueno",
       accent: "#0284c7",
-      secondary: "#7c3aed",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="8" width="18" height="10" rx="2.5" stroke="#0284c7" stroke-width="2" fill="rgba(14,165,233,0.22)"/><path d="M16 18v9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M12 13h8" stroke="#38bdf8" stroke-width="1.8"/></svg>`
+      secondary: "#f59e0b",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="8" width="18" height="10" rx="2.5" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.24)"/><path d="M16 18v9" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M12 13h8" stroke="#e0f2fe" stroke-width="1.8"/></svg>`
     },
     {
       id: "hulk",
-      label: "Fuerza Gamma",
+      label: "Hulk",
       shortLabel: "Hulk",
+      power: "Súper Fuerza",
       accent: "#16a34a",
-      secondary: "#15803d",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 13c0-3 2.5-5 7-5s7 2 7 5v5c0 3.5-3 6-7 6s-7-2.5-7-6v-5z" stroke="#16a34a" stroke-width="2.2" fill="rgba(22,163,74,0.2)"/><path d="M13 13v3M16 12v4M19 13v3" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      secondary: "#22c55e",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 13c0-3 2.5-5 7-5s7 2 7 5v5c0 3.5-3 6-7 6s-7-2.5-7-6v-5z" stroke="#22c55e" stroke-width="2.2" fill="rgba(34,197,94,0.22)"/><path d="M13 13v3M16 12v4M19 13v3" stroke="#86efac" stroke-width="1.8" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: "spider",
+      label: "Spider-Man",
+      shortLabel: "Spider",
+      power: "Sentido Arácnido",
+      accent: "#e11d48",
+      secondary: "#2563eb",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.5" stroke="#f43f5e" stroke-width="2.2" fill="rgba(225,29,72,0.24)"/><path d="M10.5 14.5l4 2.2-3.5 1.8c-.7-1.2-.8-2.6-.5-4zM21.5 14.5l-4 2.2 3.5 1.8c.7-1.2.8-2.6.5-4z" fill="#ffffff"/><path d="M16 5v22M7 16h18" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.2"/></svg>`
+    },
+    {
+      id: "panther",
+      label: "Black Panther",
+      shortLabel: "Panther",
+      power: "Vibranium Élite",
+      accent: "#6d28d9",
+      secondary: "#a78bfa",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 10l4 3h6l4-3v10l-7 6-7-6V10z" stroke="#a78bfa" stroke-width="2" fill="rgba(139,92,246,0.24)"/><path d="M12 16l2.5 1M20 16l-2.5 1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><path d="M13 21h6" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round"/></svg>`
     },
     {
       id: "widow",
-      label: "Agente Sigilo",
+      label: "Black Widow",
       shortLabel: "Widow",
-      accent: "#e11d48",
-      secondary: "#be123c",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#e11d48" stroke-width="2.2"/><path d="M11 9h10l-4 7 4 7H11l4-7-4-7z" fill="rgba(225,29,72,0.28)" stroke="#f43f5e" stroke-width="1.6"/></svg>`
+      power: "Agente Espía",
+      accent: "#be123c",
+      secondary: "#fb7185",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f43f5e" stroke-width="2.2"/><path d="M11 9h10l-4 7 4 7H11l4-7-4-7z" fill="rgba(244,63,94,0.32)" stroke="#fda4af" stroke-width="1.6"/></svg>`
     },
     {
       id: "hawkeye",
-      label: "Arquero Táctico",
+      label: "Hawkeye",
       shortLabel: "Hawk",
+      power: "Puntería Perfecta",
       accent: "#7c3aed",
-      secondary: "#d97706",
-      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 22C10 12 14 8 22 9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22L23 8M18 8h5v5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      secondary: "#f59e0b",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M9 22C10 12 14 8 22 9" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/><path d="M9 22L23 8M18 8h5v5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      id: "strange",
+      label: "Dr. Strange",
+      shortLabel: "Strange",
+      power: "Portal Místico",
+      accent: "#ea580c",
+      secondary: "#f59e0b",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#fb923c" stroke-width="2" stroke-dasharray="5 3"/><rect x="10.5" y="10.5" width="11" height="11" stroke="#facc15" stroke-width="1.6" transform="rotate(45 16 16)"/><circle cx="16" cy="16" r="2.6" fill="#38bdf8"/></svg>`
+    },
+    {
+      id: "marvel",
+      label: "Cap. Marvel",
+      shortLabel: "Marvel",
+      power: "Estrella Cósmica",
+      accent: "#d97706",
+      secondary: "#2563eb",
+      svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f59e0b" stroke-width="2.2" fill="rgba(37,99,235,0.25)"/><path d="M16 7.5l2.3 5.7 6.1.5-4.7 4 1.5 6-5.2-3.2-5.2 3.2 1.5-6-4.7-4 6.1-.5z" fill="#facc15"/></svg>`
     }
   ];
 
@@ -57,15 +99,12 @@
 
   let selectedHero = HERO_ROSTER[0];
   let agentName = "";
-  let agentRank = "ESCUADRÓN ÉLITE";
-  let agentCode = "";
-  let agentMessage = "";
   let isTransitioning = false;
   let soundEnabled = true;
   let audioCtx = null;
 
   /* =========================================================
-     MOTOR DE AUDIO CINEMATOGRÁFICO (ESTILO MARVEL + TÁCTICO)
+     MOTOR DE AUDIO HEROICO (SIN REFERENCIAS VISIBLES)
      ========================================================= */
   function getAudioContext() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -101,7 +140,7 @@
     return { dry: master, wet: delay };
   }
 
-  function playHudTone(freq = 640, duration = 0.08) {
+  function playHudTone(freq = 660, duration = 0.08) {
     if (!soundEnabled) return;
     const ctx = getAudioContext();
     if (!ctx) return;
@@ -111,7 +150,7 @@
     const gain = ctx.createGain();
     osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.38, now + duration);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
 
     gain.gain.setValueAtTime(0.06, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
@@ -130,7 +169,6 @@
     const now = ctx.currentTime;
     const bus = createSpaceBus(ctx);
 
-    // 1. Lock-on táctico estilo Call of Duty (doble ping + clic mecánico)
     [
       { t: 0.0, f1: 1280, f2: 1680, dur: 0.075 },
       { t: 0.095, f1: 1680, f2: 2240, dur: 0.09 }
@@ -150,7 +188,6 @@
       osc.stop(now + ping.t + ping.dur + 0.02);
     });
 
-    // 2. Impacto Sub-Bass + Barrido de Reactor Arc
     const subOsc = ctx.createOscillator();
     const subGain = ctx.createGain();
     subOsc.type = "sine";
@@ -183,12 +220,11 @@
     sweepOsc.start(now + 0.18);
     sweepOsc.stop(now + 0.8);
 
-    // 3. Fanfarria épica estilo metales cinematográficos Marvel (anacrusa Sol3 -> acorde triunfal Do mayor)
     const pickupOsc = ctx.createOscillator();
     const pickupFilter = ctx.createBiquadFilter();
     const pickupGain = ctx.createGain();
     pickupOsc.type = "sawtooth";
-    pickupOsc.frequency.setValueAtTime(196.0, now + 0.48); // G3
+    pickupOsc.frequency.setValueAtTime(196.0, now + 0.48);
     pickupFilter.type = "lowpass";
     pickupFilter.frequency.setValueAtTime(950, now + 0.48);
     pickupGain.gain.setValueAtTime(0.001, now + 0.48);
@@ -202,12 +238,12 @@
     pickupOsc.stop(now + 0.71);
 
     const chordVoices = [
-      { freq: 130.81, gain: 0.16, detune: -5 }, // C3
-      { freq: 196.0, gain: 0.12, detune: 4 },   // G3
-      { freq: 261.63, gain: 0.13, detune: -3 }, // C4
-      { freq: 329.63, gain: 0.11, detune: 5 },  // E4
-      { freq: 392.0, gain: 0.11, detune: 0 },   // G4
-      { freq: 523.25, gain: 0.08, detune: 6 }   // C5
+      { freq: 130.81, gain: 0.16, detune: -5 },
+      { freq: 196.0, gain: 0.12, detune: 4 },
+      { freq: 261.63, gain: 0.13, detune: -3 },
+      { freq: 329.63, gain: 0.11, detune: 5 },
+      { freq: 392.0, gain: 0.11, detune: 0 },
+      { freq: 523.25, gain: 0.08, detune: 6 }
     ];
 
     const brassFilter = ctx.createBiquadFilter();
@@ -237,7 +273,6 @@
       osc.stop(now + 2.5);
     });
 
-    // 4. Destello cristalino final de confirmación
     [1046.5, 1318.5, 1567.98].forEach((freq, idx) => {
       const t = now + 1.05 + idx * 0.075;
       const osc = ctx.createOscillator();
@@ -249,71 +284,71 @@
       g.gain.exponentialRampToValueAtTime(0.0008, t + 0.65);
       osc.connect(g);
       g.connect(bus.wet);
-      osc.connect(bus.dry);
+      g.connect(bus.dry);
       osc.start(t);
       osc.stop(t + 0.7);
     });
   }
 
   /* =========================================================
-     RESOLUCIÓN DE RECLUTA POR URL (?agente=...)
+     SUPERHÉROES FLOTANTES, SELECTORES Y SINCRONIZACIÓN
      ========================================================= */
-  function findHeroById(id) {
-    return HERO_ROSTER.find((h) => h.id === id) || HERO_ROSTER[0];
+  function renderFloatingHeroes() {
+    const layer = document.getElementById("floating-heroes");
+    if (!layer) return;
+    const spots = [
+      { heroIdx: 1, top: "14%", left: "5%", dur: "6.4s", delay: "0s" },
+      { heroIdx: 4, top: "45%", left: "4%", dur: "7.8s", delay: "1.1s" },
+      { heroIdx: 3, top: "74%", left: "6%", dur: "6.8s", delay: "0.5s" },
+      { heroIdx: 2, top: "16%", right: "5%", dur: "7.2s", delay: "0.7s" },
+      { heroIdx: 5, top: "48%", right: "4%", dur: "8.1s", delay: "1.6s" },
+      { heroIdx: 9, top: "76%", right: "6%", dur: "6.6s", delay: "0.9s" }
+    ];
+
+    layer.innerHTML = "";
+    spots.forEach((spot) => {
+      const hero = HERO_ROSTER[spot.heroIdx];
+      if (!hero) return;
+      const el = document.createElement("div");
+      el.className = "floater-badge";
+      el.style.top = spot.top;
+      if (spot.left) el.style.left = spot.left;
+      if (spot.right) el.style.right = spot.right;
+      el.style.setProperty("--dur", spot.dur);
+      el.style.setProperty("--delay", spot.delay);
+      el.style.borderColor = hero.accent;
+      el.innerHTML = `${hero.svg}<span>${hero.shortLabel.toUpperCase()}</span>`;
+      layer.appendChild(el);
+    });
   }
 
-  function resolveInitialRecruit() {
-    const params = new URLSearchParams(window.location.search);
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const rawAgent = (params.get("agente") || params.get("id") || hashParams.get("agente") || "").trim();
-    const rawName = (params.get("nombre") || params.get("n") || "").trim();
-    const rawHero = (params.get("heroe") || params.get("h") || "").trim().toLowerCase();
-    const rawRank = (params.get("rango") || "").trim();
-    const startUnlocked = params.get("unlocked") === "1";
-
-    const list = Array.isArray(cfg.reclutas) ? cfg.reclutas : [];
-    const matched = rawAgent
-      ? list.find(
-          (r) =>
-            (r.id && r.id.toLowerCase() === rawAgent.toLowerCase()) ||
-            (r.nombre && r.nombre.toLowerCase() === rawAgent.toLowerCase())
-        )
-      : null;
-
-    if (matched) {
-      agentName = matched.nombre || rawAgent;
-      selectedHero = findHeroById(rawHero || matched.heroe);
-      agentRank = rawRank || matched.rango || "ESCUADRÓN ÉLITE";
-      agentCode = matched.codigo || "";
-      agentMessage = matched.mensaje || "";
-    } else {
-      agentName = rawName || rawAgent || "";
-      selectedHero = findHeroById(rawHero || "iron");
-      agentRank = rawRank || "ESCUADRÓN ÉLITE";
-      agentCode = "";
-      agentMessage = "";
-    }
-
-    const entryInput = document.getElementById("entry-name-input");
-    const guestInput = document.getElementById("guest-name");
-    if (entryInput && agentName) entryInput.value = agentName;
-    if (guestInput && agentName) guestInput.value = agentName;
-
-    return { startUnlocked };
-  }
-
-  /* =========================================================
-     ACTUALIZACIÓN SINCRONIZADA DE TARJETA DE ENTRADA Y PASE
-     ========================================================= */
   function computePassCode(nameVal) {
-    if (agentCode) return agentCode;
     const seed = (nameVal || selectedHero.id)
       .split("")
       .reduce((acc, ch) => acc + ch.charCodeAt(0), 120);
     return `AVG-1210-${String((seed % 900) + 100)}`;
   }
 
-  function renderHeroSelectors() {
+  function selectHero(hero, sourceEl, cosmic) {
+    selectedHero = hero;
+    playHudTone(720, 0.06);
+    renderHeroSelectors(cosmic);
+    syncAllCards();
+
+    const entryCard = document.getElementById("entry-card");
+    if (entryCard) {
+      entryCard.classList.remove("hero-bounce");
+      void entryCard.offsetWidth;
+      entryCard.classList.add("hero-bounce");
+    }
+
+    if (sourceEl && cosmic) {
+      const rect = sourceEl.getBoundingClientRect();
+      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, hero.accent, 20);
+    }
+  }
+
+  function renderHeroSelectors(cosmic) {
     const entryPills = document.getElementById("entry-hero-pills");
     if (entryPills) {
       entryPills.innerHTML = "";
@@ -326,12 +361,7 @@
         btn.style.setProperty("--choice-color", hero.accent);
         if (hero.id === selectedHero.id) btn.classList.add("is-selected");
         btn.innerHTML = `${hero.svg}<span>${hero.shortLabel}</span>`;
-        btn.addEventListener("click", () => {
-          selectedHero = hero;
-          playHudTone(720, 0.06);
-          renderHeroSelectors();
-          syncAllCards();
-        });
+        btn.addEventListener("click", () => selectHero(hero, btn, cosmic));
         entryPills.appendChild(btn);
       });
     }
@@ -348,13 +378,28 @@
         btn.style.setProperty("--choice-color", hero.accent);
         if (hero.id === selectedHero.id) btn.classList.add("is-selected");
         btn.innerHTML = `${hero.svg}<span>${hero.label}</span>`;
-        btn.addEventListener("click", () => {
-          selectedHero = hero;
-          playHudTone(680, 0.07);
-          renderHeroSelectors();
-          syncAllCards();
-        });
+        btn.addEventListener("click", () => selectHero(hero, btn, cosmic));
         roster.appendChild(btn);
+      });
+    }
+
+    const squad = document.getElementById("squad-showcase");
+    if (squad) {
+      squad.innerHTML = "";
+      HERO_ROSTER.forEach((hero, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "squad-card";
+        if (hero.id === selectedHero.id) card.classList.add("is-active");
+        card.style.setProperty("--card-accent", hero.accent);
+        card.style.setProperty("--bob-delay", `${(idx % 5) * 0.28}s`);
+        card.innerHTML = `
+          <span class="squad-emblem">${hero.svg}</span>
+          <strong>${hero.label}</strong>
+          <small>${hero.power}</small>
+        `;
+        card.addEventListener("click", () => selectHero(hero, card, cosmic));
+        squad.appendChild(card);
       });
     }
   }
@@ -365,7 +410,6 @@
     const code = computePassCode(cleanName);
     const countVal = document.getElementById("guest-count")?.value || "1";
 
-    // Tarjeta de entrada 3D
     const entryCard = document.getElementById("entry-card");
     if (entryCard) {
       entryCard.style.setProperty("--hero-accent", selectedHero.accent);
@@ -374,15 +418,12 @@
     const entryAvatar = document.getElementById("entry-avatar");
     if (entryAvatar) entryAvatar.innerHTML = selectedHero.svg;
     const entryRankEl = document.getElementById("entry-hero-rank");
-    if (entryRankEl) entryRankEl.textContent = `${selectedHero.label.toUpperCase()} • ${agentRank.toUpperCase()}`;
+    if (entryRankEl) entryRankEl.textContent = `${selectedHero.label.toUpperCase()} • ${selectedHero.power.toUpperCase()}`;
     const entryAgentEl = document.getElementById("entry-agent-name");
     if (entryAgentEl) entryAgentEl.textContent = displayName;
     const entryCodeEl = document.getElementById("entry-code");
     if (entryCodeEl) entryCodeEl.textContent = code;
-    const entryBriefEl = document.getElementById("entry-brief");
-    if (entryBriefEl && agentMessage) entryBriefEl.textContent = agentMessage;
 
-    // Header y bienvenida del briefing
     const hudBadge = document.getElementById("hud-agent-badge");
     if (hudBadge) hudBadge.textContent = displayName;
     const callsignEl = document.getElementById("briefing-agent-callsign");
@@ -390,7 +431,6 @@
     const heroPillEl = document.getElementById("briefing-hero-pill");
     if (heroPillEl) heroPillEl.textContent = selectedHero.label.toUpperCase();
 
-    // Tarjeta final RSVP
     const passEl = document.getElementById("shield-pass");
     if (passEl) {
       passEl.style.setProperty("--hero-accent", selectedHero.accent);
@@ -399,7 +439,7 @@
     const avatarEl = document.getElementById("pass-avatar");
     if (avatarEl) avatarEl.innerHTML = selectedHero.svg;
     const heroNameEl = document.getElementById("pass-hero-name");
-    if (heroNameEl) heroNameEl.textContent = selectedHero.label.toUpperCase();
+    if (heroNameEl) heroNameEl.textContent = `${selectedHero.label.toUpperCase()} • ${selectedHero.power.toUpperCase()}`;
     const guestEl = document.getElementById("pass-guest-name");
     if (guestEl) guestEl.textContent = displayName;
     const guestsCountEl = document.getElementById("pass-guests-count");
@@ -411,7 +451,7 @@
   }
 
   /* =========================================================
-     HIDRATACIÓN DEL SITIO Y OBJETIVOS DE MISIÓN
+     HIDRATACIÓN DEL SITIO Y PLAN DE FIESTA
      ========================================================= */
   function hydrateConfig() {
     document.querySelectorAll("[data-bind]").forEach((el) => {
@@ -419,22 +459,12 @@
       if (cfg[key]) el.textContent = cfg[key];
     });
 
-    if (cfg.protagonista) {
-      document.title = `Pase S.H.I.E.L.D. • Misión 10 de Diciembre | ${cfg.protagonista}`;
-    }
-
     const mapsBtn = document.getElementById("btn-maps");
-    if (mapsBtn) {
-      if (cfg.mapsUrl && cfg.mapsUrl.trim()) {
-        mapsBtn.href = cfg.mapsUrl.trim();
-        mapsBtn.target = "_blank";
-        mapsBtn.rel = "noopener noreferrer";
-        mapsBtn.textContent = "Abrir en Google Maps";
-      } else {
-        mapsBtn.href = "#rsvp";
-        mapsBtn.removeAttribute("target");
-        mapsBtn.textContent = "Ubicación pendiente";
-      }
+    if (mapsBtn && cfg.mapsUrl && cfg.mapsUrl.trim()) {
+      mapsBtn.href = cfg.mapsUrl.trim();
+      mapsBtn.target = "_blank";
+      mapsBtn.rel = "noopener noreferrer";
+      mapsBtn.textContent = "Abrir en Google Maps";
     }
 
     const gcalBtn = document.getElementById("btn-google-cal");
@@ -453,11 +483,11 @@
       li.innerHTML = `
         <span class="timeline-time"></span>
         <div class="timeline-content">
-          <span class="timeline-obj-label">OBJETIVO 0${idx + 1}</span>
+          <span class="timeline-obj-label">FASE 0${idx + 1}</span>
           <h3></h3>
           <p></p>
         </div>
-        <span class="timeline-badge">ACTIVO</span>
+        <span class="timeline-badge">LISTO</span>
       `;
       li.querySelector(".timeline-time").textContent = step.hora || "--:--";
       li.querySelector("h3").textContent = step.titulo || "";
@@ -467,7 +497,7 @@
   }
 
   function startCountdown() {
-    const targetMs = Date.parse(cfg.fechaISO || "2026-12-10T18:00:00-06:00");
+    const targetMs = Date.parse(cfg.fechaISO || "2026-12-10T14:00:00-06:00");
     const daysEl = document.getElementById("cd-days");
     const hoursEl = document.getElementById("cd-hours");
     const minEl = document.getElementById("cd-minutes");
@@ -485,7 +515,7 @@
         hoursEl.textContent = "00";
         minEl.textContent = "00";
         secEl.textContent = "00";
-        if (statusEl) statusEl.textContent = "¡MISIÓN EN CURSO!";
+        if (statusEl) statusEl.textContent = "¡HOY ES LA FIESTA!";
         return;
       }
 
@@ -501,7 +531,7 @@
   }
 
   /* =========================================================
-     PERSPECTIVA 3D TILT + REVELADO AL HACER SCROLL
+     PERSPECTIVA 3D Y REVELADO
      ========================================================= */
   function bindTiltEffects() {
     if (reduceMotion) return;
@@ -514,7 +544,7 @@
         const rect = el.getBoundingClientRect();
         const x = (ev.clientX - rect.left) / rect.width;
         const y = (ev.clientY - rect.top) / rect.height;
-        const maxDeg = el.classList.contains("entry-pass") ? 11 : 7;
+        const maxDeg = el.classList.contains("entry-pass") ? 9 : 6;
         const ry = (x - 0.5) * maxDeg * 2;
         const rx = (0.5 - y) * maxDeg * 2;
 
@@ -549,17 +579,17 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     els.forEach((el, index) => {
-      el.style.transitionDelay = `${Math.min(index * 45, 240)}ms`;
+      el.style.transitionDelay = `${Math.min(index * 40, 220)}ms`;
       observer.observe(el);
     });
   }
 
   /* =========================================================
-     CANVAS 3D PARALLAX Y EXPLOSIÓN DE PARTÍCULAS
+     MOTOR DE PARTÍCULAS Y CHISPAS DE SUPERHÉROES
      ========================================================= */
   function initCosmicEngine() {
     const canvas = document.getElementById("cosmic-bg");
@@ -573,10 +603,11 @@
     let pointerY = 0;
 
     const dayPalette = [
-      "rgba(37, 99, 235, 0.32)",
-      "rgba(220, 38, 38, 0.26)",
-      "rgba(245, 158, 11, 0.34)",
-      "rgba(2, 132, 199, 0.28)"
+      "rgba(37, 99, 235, 0.34)",
+      "rgba(220, 38, 38, 0.28)",
+      "rgba(245, 158, 11, 0.36)",
+      "rgba(22, 163, 74, 0.28)",
+      "rgba(2, 132, 199, 0.3)"
     ];
     const stars = Array.from({ length: 75 }, (_, idx) => {
       const depth = Math.random() * 0.8 + 0.25;
@@ -584,7 +615,7 @@
         x: Math.random(),
         y: Math.random(),
         depth,
-        r: depth * 2.4 + 0.6,
+        r: depth * 2.5 + 0.7,
         vy: -(depth * 0.00044 + 0.0001),
         color: dayPalette[idx % dayPalette.length]
       };
@@ -597,19 +628,19 @@
       height = canvas.height = window.innerHeight;
     }
 
-    function burst(cx, cy, accentColor) {
+    function burst(cx, cy, accentColor, count = 70) {
       if (reduceMotion) return;
-      for (let i = 0; i < 65; i += 1) {
-        const angle = (Math.PI * 2 * i) / 65 + Math.random() * 0.25;
-        const speed = Math.random() * 7.5 + 2.5;
+      for (let i = 0; i < count; i += 1) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+        const speed = Math.random() * 7.5 + 2.4;
         sparks.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          size: Math.random() * 3.4 + 1.6,
-          color: i % 3 === 0 ? "#f59e0b" : i % 3 === 1 ? accentColor : "#0ea5e9"
+          size: Math.random() * 3.6 + 1.8,
+          color: i % 3 === 0 ? "#f59e0b" : i % 3 === 1 ? accentColor : "#2563eb"
         });
       }
     }
@@ -667,7 +698,7 @@
   }
 
   /* =========================================================
-     TRANSICIÓN DE ENTRADA -> EXPEDIENTE DESBLOQUEADO
+     TRANSICIÓN ENTRADA -> INVITACIÓN DESBLOQUEADA
      ========================================================= */
   function openBriefingImmediate() {
     const gate = document.getElementById("mission-gate");
@@ -708,7 +739,7 @@
     if (entryCard) entryCard.classList.remove("is-confirmed");
     if (shockwave) shockwave.classList.remove("is-firing");
     if (statusEl) {
-      statusEl.textContent = "ESPERANDO CONFIRMACIÓN";
+      statusEl.textContent = "LISTO PARA ENTRAR";
       statusEl.className = "status-pending";
     }
     document.body.classList.add("is-locked");
@@ -718,14 +749,28 @@
 
   function launchConfirmationSequence(cosmic) {
     if (isTransitioning) return;
-    isTransitioning = true;
 
     const entryInput = document.getElementById("entry-name-input");
+    const inputHint = document.getElementById("entry-input-hint");
     const guestInput = document.getElementById("guest-name");
-    if (entryInput && entryInput.value.trim()) {
-      agentName = entryInput.value.trim();
-      if (guestInput) guestInput.value = agentName;
+    const rawName = (entryInput?.value || "").trim();
+
+    if (!rawName) {
+      if (entryInput) {
+        entryInput.classList.remove("input-shake");
+        void entryInput.offsetWidth;
+        entryInput.classList.add("input-shake");
+        entryInput.focus();
+      }
+      if (inputHint) inputHint.textContent = "¡Escribe tu nombre primero para activar tu pase!";
+      playHudTone(320, 0.09);
+      return;
     }
+
+    if (inputHint) inputHint.textContent = "";
+    isTransitioning = true;
+    agentName = rawName;
+    if (guestInput) guestInput.value = agentName;
     syncAllCards();
 
     soundEnabled = true;
@@ -750,7 +795,7 @@
     if (entryCard) {
       entryCard.classList.add("is-confirmed");
       const rect = entryCard.getBoundingClientRect();
-      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, selectedHero.accent);
+      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, selectedHero.accent, 75);
     }
 
     if (shockwave) {
@@ -764,21 +809,21 @@
       statusEl.className = "status-ready";
     }
 
-    const displayName = (agentName || "AGENTE INVITADO").toUpperCase();
+    const displayName = agentName.toUpperCase();
     if (breachEmblem) breachEmblem.innerHTML = selectedHero.svg;
     if (breachTitle) breachTitle.textContent = `¡BIENVENIDO, ${displayName}!`;
     if (breachSub) {
-      breachSub.textContent = `Desencriptando fiesta sorpresa de ${cfg.protagonista || "Ricardo Anuar"} • ¡Guarda el secreto!`;
+      breachSub.textContent = `Abriendo fiesta sorpresa de ${cfg.protagonista || "Ricardo Anuar"} • ¡Guarda el secreto!`;
     }
 
-    const waitBase = reduceMotion ? 180 : 420;
+    const waitBase = reduceMotion ? 160 : 380;
     window.setTimeout(() => {
       if (breach) breach.classList.add("is-active");
 
       let pct = 0;
-      const stepMs = reduceMotion ? 20 : 28;
+      const stepMs = reduceMotion ? 20 : 25;
       const timer = window.setInterval(() => {
-        pct = Math.min(100, pct + (reduceMotion ? 25 : 3));
+        pct = Math.min(100, pct + (reduceMotion ? 25 : 4));
         if (breachProg) breachProg.style.width = `${pct}%`;
         if (breachPct) breachPct.textContent = `${pct}%`;
 
@@ -788,7 +833,7 @@
           window.setTimeout(() => {
             openBriefingImmediate();
             isTransitioning = false;
-          }, reduceMotion ? 100 : 420);
+          }, reduceMotion ? 100 : 380);
         }
       }, stepMs);
     }, waitBase);
@@ -798,15 +843,15 @@
      CALENDARIO, WHATSAPP Y DESCARGA DE PASE PNG
      ========================================================= */
   function buildRsvpMessage() {
-    const name = (document.getElementById("guest-name")?.value || agentName || "").trim() || "Un recluta";
+    const name = (document.getElementById("guest-name")?.value || agentName || "").trim() || "Un invitado";
     const count = document.getElementById("guest-count")?.value || "1";
     const note = (document.getElementById("guest-note")?.value || "").trim();
     const lines = [
-      `¡Hola! Confirmo asistencia a la FIESTA SORPRESA de ${cfg.protagonista || "Ricardo Anuar"} el jueves 10 de diciembre 🤫🛡️⚡`,
-      `• Agente: ${name}`,
-      `• Vengador: ${selectedHero.label} (${agentRank})`,
+      `¡Hola! Confirmo asistencia a la FIESTA SORPRESA de ${cfg.protagonista || "Ricardo Anuar"} el jueves 10 de diciembre 🤫🦸⚡`,
+      `• Nombre: ${name}`,
+      `• Superhéroe: ${selectedHero.label}`,
       `• Lugares: ${count}`,
-      `• Compromiso: ¡Llegaré súper puntual y guardaré el secreto!`
+      `• ¡Llegaré puntual a las 2:00 PM y guardaré el secreto!`
     ];
     if (note) lines.push(`• Mensaje: "${note}"`);
     return lines.join("\n");
@@ -817,8 +862,8 @@
   }
 
   function getEventDates() {
-    const start = new Date(cfg.fechaISO || "2026-12-10T18:00:00-06:00");
-    const validStart = Number.isNaN(start.getTime()) ? new Date("2026-12-10T18:00:00-06:00") : start;
+    const start = new Date(cfg.fechaISO || "2026-12-10T14:00:00-06:00");
+    const validStart = Number.isNaN(start.getTime()) ? new Date("2026-12-10T14:00:00-06:00") : start;
     const end = new Date(validStart.getTime() + 4 * 60 * 60 * 1000);
     return { start: validStart, end };
   }
@@ -829,7 +874,7 @@
       action: "TEMPLATE",
       text: `Misión Sorpresa — ${cfg.protagonista || "Ricardo Anuar"}`,
       dates: `${formatUtcCalendarStamp(start)}/${formatUtcCalendarStamp(end)}`,
-      details: cfg.subtitulo || "Fiesta sorpresa temática Avengers el 10 de diciembre. ¡Total puntualidad!",
+      details: cfg.subtitulo || "Fiesta sorpresa temática Avengers el 10 de diciembre a las 2:00 PM.",
       location: `${cfg.lugarNombre || ""} ${cfg.direccion || ""}`.trim()
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -840,13 +885,13 @@
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//InvitacionDoydo//Avengers10Dic//ES",
+      "PRODID:-//InvitacionAvengers//10Dic//ES",
       "BEGIN:VEVENT",
-      "UID:invitacion-anuar-20261210@shield",
+      "UID:invitacion-ricardo-anuar-20261210@shield",
       `DTSTAMP:${formatUtcCalendarStamp(new Date())}`,
       `DTSTART:${formatUtcCalendarStamp(start)}`,
       `DTEND:${formatUtcCalendarStamp(end)}`,
-      `SUMMARY:${cfg.titulo || "Invitación Avengers"} — ${cfg.protagonista || "Anuar"}`,
+      `SUMMARY:Fiesta Sorpresa — ${cfg.protagonista || "Ricardo Anuar"}`,
       `DESCRIPTION:${(cfg.subtitulo || "").replace(/\n/g, " ")}`,
       `LOCATION:${`${cfg.lugarNombre || ""} ${cfg.direccion || ""}`.trim()}`,
       "END:VEVENT",
@@ -857,7 +902,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "invitacion-avengers-10-diciembre.ics";
+    a.download = "fiesta-sorpresa-10-diciembre.ics";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -891,7 +936,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = selectedHero.accent;
     ctx.font = "bold 24px Segoe UI, sans-serif";
-    ctx.fillText(`${selectedHero.label.toUpperCase()} • ${agentRank.toUpperCase()}`, 64, 178);
+    ctx.fillText(`${selectedHero.label.toUpperCase()} • ${selectedHero.power.toUpperCase()}`, 64, 178);
 
     const guestName = document.getElementById("pass-guest-name")?.textContent || "AGENTE INVITADO";
     ctx.fillStyle = "#0f172a";
@@ -920,7 +965,7 @@
     ctx.font = "bold 24px Segoe UI, sans-serif";
     ctx.fillText((cfg.protagonista || "Ricardo Anuar").slice(0, 18), 64, 460);
     ctx.fillStyle = "#0f172a";
-    ctx.fillText((cfg.horaTexto || "10 Dic").slice(0, 18), 380, 460);
+    ctx.fillText((cfg.horaCorta || "2:00 PM").slice(0, 18), 380, 460);
     ctx.fillStyle = "#16a34a";
     ctx.fillText("CONFIRMADO ✓", 680, 460);
 
@@ -931,16 +976,69 @@
   }
 
   /* =========================================================
+     SEGURIDAD: CIERRE AUTOMÁTICO EL 10 DIC A LAS 9:00 PM
+     ========================================================= */
+  function isMissionExpired() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("simular_expirado") === "1") return true;
+    const expireMs = Date.parse(cfg.expiraISO || "2026-12-10T21:00:00-06:00");
+    return !Number.isNaN(expireMs) && Date.now() >= expireMs;
+  }
+
+  function enforceSecurityExpiration() {
+    if (!isMissionExpired()) return false;
+
+    delete cfg.lugarNombre;
+    delete cfg.direccion;
+    delete cfg.mapsUrl;
+    delete cfg.whatsappNumero;
+    delete cfg.itinerario;
+
+    const gate = document.getElementById("mission-gate");
+    const briefing = document.getElementById("mission-briefing");
+    const floaters = document.getElementById("floating-heroes");
+    const sealed = document.getElementById("sealed-screen");
+
+    if (gate) {
+      gate.hidden = true;
+      gate.innerHTML = "";
+    }
+    if (briefing) {
+      briefing.hidden = true;
+      briefing.innerHTML = "";
+    }
+    if (floaters) {
+      floaters.innerHTML = "";
+    }
+    if (sealed) {
+      sealed.hidden = false;
+    }
+
+    document.body.classList.remove("is-locked");
+    document.title = "Archivo Sellado • Operación Finalizada";
+    return true;
+  }
+
+  /* =========================================================
      EVENTOS E INICIALIZACIÓN
      ========================================================= */
   function wireEvents(cosmic) {
     const entryNameInput = document.getElementById("entry-name-input");
     const guestNameInput = document.getElementById("guest-name");
+    const inputHint = document.getElementById("entry-input-hint");
 
     entryNameInput?.addEventListener("input", () => {
       agentName = entryNameInput.value;
       if (guestNameInput) guestNameInput.value = agentName;
+      if (inputHint && agentName.trim()) inputHint.textContent = "";
       syncAllCards();
+    });
+
+    entryNameInput?.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        launchConfirmationSequence(cosmic);
+      }
     });
 
     guestNameInput?.addEventListener("input", () => {
@@ -970,7 +1068,7 @@
       reactorBtn.classList.add("overdrive");
       playHudTone(520, 0.15);
       const rect = reactorBtn.getBoundingClientRect();
-      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, "#38bdf8");
+      cosmic.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, selectedHero.accent, 65);
       window.setTimeout(() => reactorBtn.classList.remove("overdrive"), 700);
     });
 
@@ -985,18 +1083,18 @@
       const msg = buildRsvpMessage();
       try {
         await navigator.clipboard.writeText(msg);
-        if (feedback) feedback.textContent = "Mensaje de confirmación copiado al portapapeles.";
+        if (feedback) feedback.textContent = "¡Mensaje copiado! Ya puedes pegarlo en WhatsApp.";
       } catch {
-        if (feedback) feedback.textContent = "Listo: copia tu mensaje desde el formulario.";
+        if (feedback) feedback.textContent = "Listo para compartir.";
       }
     });
 
-    document.getElementById("rsvp-form")?.addEventListener("submit", async (event) => {
+    document.getElementById("rsvp-form")?.addEventListener("submit", (event) => {
       event.preventDefault();
       const nameInput = document.getElementById("guest-name");
       if (!nameInput.value.trim()) {
         nameInput.focus();
-        if (feedback) feedback.textContent = "Ingresa tu nombre o alias para emitir tu pase.";
+        if (feedback) feedback.textContent = "Escribe tu nombre para enviar tu pase.";
         return;
       }
 
@@ -1006,67 +1104,22 @@
 
       const msg = buildRsvpMessage();
       const digits = (cfg.whatsappNumero || "").replace(/\D/g, "");
-      if (digits) {
-        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-        if (feedback) feedback.textContent = "Abriendo WhatsApp con tu confirmación lista.";
-      } else {
-        try {
-          await navigator.clipboard.writeText(msg);
-          if (feedback) {
-            feedback.textContent = "Pase listo y mensaje copiado (configura whatsappNumero en js/config.js para envío directo).";
-          }
-        } catch {
-          if (feedback) feedback.textContent = "Pase listo. Configura whatsappNumero en js/config.js para envío directo.";
-        }
-      }
+      const waUrl = digits
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (feedback) feedback.textContent = "¡Listo! Abriendo WhatsApp con tu pase.";
     });
-  }
-
-  function isMissionExpired() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("simular_expirado") === "1") return true;
-    const expireMs = Date.parse(cfg.expiraISO || "2026-12-10T21:00:00-06:00");
-    return !Number.isNaN(expireMs) && Date.now() >= expireMs;
-  }
-
-  function enforceSecurityExpiration() {
-    if (!isMissionExpired()) return false;
-
-    delete cfg.lugarNombre;
-    delete cfg.direccion;
-    delete cfg.mapsUrl;
-    delete cfg.whatsappNumero;
-    delete cfg.itinerario;
-    delete cfg.reclutas;
-
-    const gate = document.getElementById("mission-gate");
-    const briefing = document.getElementById("mission-briefing");
-    const sealed = document.getElementById("sealed-screen");
-
-    if (gate) {
-      gate.hidden = true;
-      gate.innerHTML = "";
-    }
-    if (briefing) {
-      briefing.hidden = true;
-      briefing.innerHTML = "";
-    }
-    if (sealed) {
-      sealed.hidden = false;
-    }
-
-    document.body.classList.remove("is-locked");
-    document.title = "Archivo Sellado • Operación Finalizada";
-    return true;
   }
 
   const cosmic = initCosmicEngine();
 
   if (!enforceSecurityExpiration()) {
-    const { startUnlocked } = resolveInitialRecruit();
+    const startUnlocked = new URLSearchParams(window.location.search).get("unlocked") === "1";
+    renderFloatingHeroes();
     hydrateConfig();
     renderItinerary();
-    renderHeroSelectors();
+    renderHeroSelectors(cosmic);
     syncAllCards();
     startCountdown();
     bindTiltEffects();

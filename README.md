@@ -1,39 +1,27 @@
-# Invitación Avengers • 10 de Diciembre
+# Invitación Sorpresa Avengers • 10 de Diciembre (Ricardo Anuar)
 
-Sitio web estático preparado para **GitHub Pages**, con experiencia de entrada tipo **videojuego táctico + Avengers en 3D** pensada para niños, acompañada de una herramienta local de **previsualización con Hot-Reload**.
+Invitación web lista para producción y **GitHub Pages**, diseñada para niños con temática de **10 superhéroes**, entrada interactiva en 3D y cierre automático de seguridad el **10 de diciembre a las 9:00 PM**.
 
-## 1. Cómo funciona la experiencia para los 6 amiguitos
+## Cómo funciona para los invitados
 
-1. Cada invitado recibe su enlace personalizado (por ejemplo `?agente=agente1`, `?agente=agente2`, ..., `?agente=agente6`).
-2. Al abrirlo, inicia en la **tarjeta S.H.I.E.L.D. // AVENGERS PASS en 3D** personalizada con su nombre, rango y emblema de héroe.
-3. Al pulsar **CONFIRMAR MISIÓN**, se activa la secuencia animada de desbloqueo con **audio cinematográfico** y se revela la información completa del evento (fecha, hora, lugar, objetivos e itinerario, y pase descargable en PNG).
+1. Todos reciben el mismo enlace general.
+2. En la pantalla inicial escriben su nombre, eligen su superhéroe favorito y pulsan **CONFIRMAR Y ENTRAR A LA INVITACIÓN**.
+3. Al confirmar, se activa la animación de desbloqueo y acceden a los datos de la fiesta sorpresa (jueves 10 de diciembre, 2:00 PM en Prolongación Paseo 109, El Cerrito, Colotlán, Jalisco), escuadrón completo, descarga de pase en PNG y envío por WhatsApp.
 
-## 2. Previsualización local con Hot-Reload
+## Previsualización local con Hot-Reload
 
-No requiere instalar paquetes (`node_modules` no es necesario), solo Node.js >= 18.
+```cmd
+preview.cmd
+```
+o:
+```powershell
+node scripts/preview-server.mjs --open
+```
 
-- En Windows:
-  ```cmd
-  preview.cmd
-  ```
-- O en terminal:
-  ```powershell
-  node scripts/preview-server.mjs --open
-  ```
+## Publicar en GitHub Pages
 
-En el **Preview Studio** (`/preview`) tienes:
-- Vista en vivo para escritorio, tablet y móvil (`390px` y `360px`).
-- Pestaña **Datos Misión** para editar hora, lugar, dirección, Google Maps y WhatsApp con Hot-Reload.
-- Pestaña **6 Amiguitos / Links** para editar los nombres, héroes y rangos de los 6 invitados, probar la entrada de cada uno y copiar su enlace listo para enviar por WhatsApp.
-
-## 3. Publicar en GitHub Pages
-
-1. Conecta tu repositorio remoto y sube la rama `main`:
-   ```powershell
-   git remote add origin https://github.com/TU_USUARIO/invitacionDoydo.git
-   git push -u origin main
-   ```
-2. En GitHub ve a **Settings → Pages**:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main` / `/ (root)`
-   - Guarda los cambios.
+```powershell
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git push -u origin main
+```
+En **Settings → Pages** selecciona `Deploy from a branch` → `main` / `/ (root)`.
